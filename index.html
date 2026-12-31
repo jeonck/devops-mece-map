@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps MECE 지도 — ArgoCD는 어디에 있는가</title>
+<meta name="description" content="ArgoCD GitOps 치트시트를 DevOps 전체 6칸 MECE 분류 안에 배치해 쉽게 설명하는 지도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2e7; --paper2:#efe7d6; --ink:#2b2620; --muted:#6f6455;
+  --accent:#9a3b26; --accent2:#2e5e4e; --gold:#b8862b; --line:#d8cdb6;
+  --card:#fffdf6; --hl:#f3e2c7; --hl-line:#c98a2d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Gowun Batang",serif; font-size:17px; line-height:1.75;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(184,134,43,.10), transparent 55%),
+    radial-gradient(ellipse at 90% 30%, rgba(154,59,38,.07), transparent 50%),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(111,100,85,.045) 28px),
+    var(--paper);
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 8px;text-align:center}
+.kicker{letter-spacing:.35em;font-size:12px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.3;margin:14px 0 10px}
+.subtitle{color:var(--muted);max-width:680px;margin:0 auto}
+.oneline{
+  margin:30px auto 6px;max-width:760px;background:var(--card);
+  border:1px solid var(--line);border-top:4px solid var(--accent);
+  border-radius:var(--radius);padding:20px 26px;font-size:clamp(19px,3vw,24px);font-weight:700;
+  box-shadow:0 6px 22px rgba(80,60,30,.08);
+}
+.oneline small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:6px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 6px}
+nav.toc a{
+  color:var(--ink);text-decoration:none;font-size:14px;padding:5px 14px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,253,246,.7);
+}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:58px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:15px}
+h2{font-size:clamp(22px,3.6vw,30px);margin:0}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba(184,134,43,.14);padding:1px 6px;border-radius:5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:16px 0}
+.box.warn{border-left:5px solid var(--accent)}
+.box.good{border-left:5px solid var(--accent2)}
+.box.gold{border-left:5px solid var(--gold)}
+.box h3{margin-top:0}
+
+/* 6칸 지도 */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.cell{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 14px;position:relative;
+}
+.cell .no{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--muted);
+  display:inline-block;padding:1px 9px;border-radius:999px;margin-bottom:8px;
+}
+.cell h3{margin:2px 0 4px;font-size:20px}
+.cell .en{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.cell p{font-size:15.5px;margin:8px 0}
+.cell .q{font-weight:700;color:var(--accent2);font-size:15px}
+.cell .fail{font-size:14.5px;color:var(--accent);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.cell .fail::before{content:"실패하면 — ";font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.tools span{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.cell.here{
+  background:linear-gradient(160deg,var(--hl),var(--card) 65%);
+  border:2px solid var(--hl-line);box-shadow:0 10px 26px rgba(160,110,30,.18);
+}
+.cell.here .no{background:var(--accent)}
+.cell .badge{
+  position:absolute;top:-13px;right:14px;background:var(--accent);color:#fff;
+  font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;
+}
+.flowline{text-align:center;color:var(--muted);font-size:14.5px;margin:14px 0 0}
+.flowline b{color:var(--ink)}
+
+/* 4기능 */
+.funcs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.func{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.func .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:.08em}
+.func h3{margin:4px 0 8px}
+.func ul{margin:8px 0;padding-left:20px}
+.func li{margin:7px 0;font-size:15.5px}
+.func li b{color:var(--accent)}
+.analogy{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;text-align:center}
+.analogy div{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 8px}
+.analogy .big{font-size:21px;font-weight:700;display:block}
+.analogy .sub{font-size:13.5px;color:var(--muted)}
+
+/* 조정 루프 */
+.loop-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px 16px}
+.loop{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
+.node{
+  flex:1 1 118px;max-width:158px;min-height:104px;cursor:pointer;text-align:center;
+  border:2px solid var(--line);border-radius:var(--radius);background:var(--paper);
+  padding:14px 8px 10px;font-family:inherit;color:var(--ink);transition:all .15s;
+}
+.node:hover{border-color:var(--gold)}
+.node.active{border-color:var(--accent);background:var(--hl);box-shadow:0 6px 18px rgba(154,59,38,.16)}
+.node .ico{font-size:24px;display:block;line-height:1.2}
+.node .t{font-weight:700;font-size:16px;display:block;margin-top:4px}
+.node .s{font-size:12.5px;color:var(--muted);display:block;line-height:1.45}
+.arrow{align-self:center;font-size:20px;color:var(--accent);padding:0 3px;flex:0 0 auto}
+.loop-back{text-align:center;color:var(--accent2);font-weight:700;margin:14px 0 2px;font-size:15px}
+.loop-desc{
+  margin-top:14px;background:var(--paper);border:1px dashed var(--gold);
+  border-radius:var(--radius);padding:16px 20px;min-height:86px;
+}
+.loop-desc h3{margin:0 0 4px;font-size:18px}
+.loop-desc p{margin:4px 0;font-size:15.5px}
+
+/* 주의점 */
+.cautions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.caution{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px}
+.caution h3{margin:0 0 4px;font-size:17px}
+.caution p{font-size:15px;margin:4px 0}
+
+/* 연계 */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.link-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.link-card h3{margin:0 0 6px;font-size:17px}
+.link-card p{font-size:14.5px;margin:4px 0}
+.link-card a{color:var(--accent);font-weight:700;text-decoration:none}
+.link-card a:hover{text-decoration:underline}
+
+/* 퀴즈 */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0}
+.quiz .qn{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:600}
+.quiz .qt{font-weight:700;font-size:18px;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{
+  text-align:left;font-family:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;transition:all .12s;
+}
+.opt:hover{border-color:var(--gold)}
+.opt.correct{border-color:var(--accent2);background:#e4efe6;font-weight:700}
+.opt.wrong{border-color:var(--accent);background:#f6e3dc}
+.opt:disabled{cursor:default;opacity:.92}
+.explain{display:none;margin-top:12px;font-size:15px;background:var(--paper2);border-radius:10px;padding:12px 16px}
+.explain.show{display:block}
+.scorebar{
+  text-align:center;font-size:19px;font-weight:700;margin-top:18px;
+  background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:16px;
+}
+.scorebar small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.interview{
+  text-align:center;font-size:clamp(18px,3vw,23px);font-weight:700;line-height:1.6;
+  background:linear-gradient(160deg,var(--hl),var(--card));border:2px solid var(--hl-line);
+  border-radius:var(--radius);padding:26px 28px;margin:18px 0;
+}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14.5px}
+footer a{color:var(--accent)}
+@media (max-width:820px){
+  .map{grid-template-columns:1fr 1fr}
+  .links{grid-template-columns:1fr}
+  .analogy{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .map,.funcs,.cautions{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);padding:2px 0;width:100%;text-align:center}
+  .node{max-width:none;flex:1 1 100%}
+}
+@media print{
+  body{background:#fff;font-size:13px}
+  nav.toc,.opt:hover{display:none}
+  .cell,.func,.box,.quiz,.loop-box{box-shadow:none;break-inside:avoid}
+  section{margin-top:34px}
+  a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">지식 채널 · DEVOPS MAP</div>
+  <h1>DevOps MECE 지도<br>ArgoCD는 어디에 있는가</h1>
+  <p class="subtitle">ArgoCD GitOps 치트시트 8개 항목을 외우기 전에, DevOps 전체 지도에서 그 자리가 어디인지부터 잡는 페이지.</p>
+  <div class="oneline">“Git에 적힌 게 클러스터에서 돌아야 한다.”
+    <small>GitOps의 핵심 한 줄. 정답지는 Git, 클러스터는 그 답을 따라가는 쪽이다.</small>
+  </div>
+  <nav class="toc">
+    <a href="#mece">1. MECE 기준</a><a href="#map">2. 6칸 지도</a><a href="#argocd">3. ArgoCD 4기능</a>
+    <a href="#loop">4. 조정 루프</a><a href="#caution">5. 주의점</a><a href="#links">6. 지식 연계</a><a href="#quiz">7. 자가 점검</a>
+  </nav>
+</header>
+
+<section id="mece">
+  <div class="sec-head"><span class="sec-num">01</span><h2>한눈에 — MECE로 나누는 법</h2></div>
+  <p><b>MECE</b>는 “겹치지 않고(Mutually Exclusive), 빠짐없이(Collectively Exhaustive)” 나눈다는 뜻이다. 분류가 MECE하려면 먼저 <b>기준 하나</b>를 정해야 한다. 기준이 두 개 섞이면 칸이 겹치고, 기준이 흐리면 빠지는 게 생긴다.</p>
+  <p>DevOps의 기준은 <b>“코드가 사용자에게 닿기까지의 단계”</b>로 잡는다. 코드가 태어나서, 검증받고, 올라갈 땅이 준비되고, 배포되고, 운영되고, 관찰되는 흐름이다. 이 기준이면 모든 DevOps 도구와 일이 여섯 칸 중 정확히 하나에 들어간다.</p>
+  <div class="box gold">
+    <h3>그래서 ArgoCD의 자리는?</h3>
+    <p>ArgoCD는 <b>④ 어떻게 배포할까</b> 칸의 도구다. 빌드도, 테스트도, 모니터링도 하지 않는다. “Git에 적힌 원하는 상태”와 “클러스터의 실제 상태”의 차이를 줄이는 일, 그것 하나만 한다. 도구의 자리가 보이면 그 도구가 <b>하지 않는 일</b>도 같이 보인다.</p>
+  </div>
+</section>
+
+<section id="map">
+  <div class="sec-head"><span class="sec-num">02</span><h2>DevOps MECE 6칸 지도</h2></div>
+  <p class="muted">왼쪽 위에서 오른쪽 아래로, 코드가 사용자에게 닿는 순서다. 각 칸마다 핵심 질문 하나와, 그 칸이 실패하면 생기는 일을 붙였다.</p>
+  <div class="map">
+    <div class="cell">
+      <span class="no">칸 1</span>
+      <h3>무엇을 만들까</h3><span class="en">PLAN · CODE</span>
+      <p class="q">핵심 질문: 무엇을, 왜 만드는가?</p>
+      <p>요구사항을 정하고 코드를 쓴다. 모든 변경의 출발점이라, 여기서의 결정이 뒤 칸 전체의 비용을 정한다.</p>
+      <div class="tools"><span>Git</span><span>GitHub</span><span>Jira</span><span>코드 리뷰</span></div>
+      <p class="fail">안 쓸 기능을 만들거나, 리뷰 없이 나쁜 코드가 뒤로 흘러간다.</p>
+    </div>
+    <div class="cell">
+      <span class="no">칸 2</span>
+      <h3>어떻게 검증할까</h3><span class="en">BUILD · TEST · CI</span>
+      <p class="q">핵심 질문: 이 코드, 내보내도 되는가?</p>
+      <p>빌드하고, 테스트하고, 보안 스캔을 돌린다. 사람이 눈으로 보는 대신 기계가 매번 같은 기준으로 검사한다.</p>
+      <div class="tools"><span>GitHub Actions</span><span>GitLab CI</span><span>JUnit</span><span>Trivy</span></div>
+      <p class="fail">깨진 코드가 배포 칸까지 통과해 사용자에게 닿는다.</p>
+    </div>
+    <div class="cell">
+      <span class="no">칸 3</span>
+      <h3>어디에 올릴까</h3><span class="en">INFRASTRUCTURE · IaC</span>
+      <p class="q">핵심 질문: 코드가 살 땅은 준비됐는가?</p>
+      <p>클러스터, 네트워크, 데이터베이스 같은 땅을 코드로 선언해 만든다. 손으로 클릭해 만든 인프라는 재현이 안 된다.</p>
+      <div class="tools"><span>Terraform</span><span>AKS / EKS</span><span>VPC</span><span>Helm</span></div>
+      <p class="fail">환경마다 설정이 달라 “내 컴퓨터에선 됐는데”가 된다.</p>
+    </div>
+    <div class="cell here">
+      <span class="badge">ArgoCD는 여기</span>
+      <span class="no">칸 4</span>
+      <h3>어떻게 배포할까</h3><span class="en">RELEASE · DEPLOY · GITOPS</span>
+      <p class="q">핵심 질문: 검증된 코드를 어떻게 안전하게 내보내는가?</p>
+      <p>새 버전을 클러스터에 반영하고, 문제가 생기면 되돌린다. GitOps에서는 Git이 정답지이고 ArgoCD가 그 답대로 맞춘다.</p>
+      <div class="tools"><span>ArgoCD</span><span>GitOps</span><span>Argo Rollouts</span><span>카나리 배포</span></div>
+      <p class="fail">배포가 수작업이 되어 느리고, 누가 뭘 바꿨는지 기록이 없다.</p>
+    </div>
+    <div class="cell">
+      <span class="no">칸 5</span>
+      <h3>어떻게 운영할까</h3><span class="en">OPERATE · SRE</span>
+      <p class="q">핵심 질문: 돌아가는 서비스를 어떻게 지키는가?</p>
+      <p>장애에 대응하고, 용량을 계획하고, 비용을 관리한다. 배포 이후의 긴 시간을 책임지는 칸이다.</p>
+      <div class="tools"><span>SLO</span><span>온콜</span><span>오토스케일링</span><span>비용 관리</span></div>
+      <p class="fail">장애가 나도 대응이 늦고, 같은 사고가 반복된다.</p>
+    </div>
+    <div class="cell">
+      <span class="no">칸 6</span>
+      <h3>어떻게 볼까</h3><span class="en">OBSERVE</span>
+      <p class="q">핵심 질문: 지금 무슨 일이 일어나는지 아는가?</p>
+      <p>메트릭, 로그, 트레이스로 시스템의 상태를 본다. 보이지 않으면 운영도, 개선도 감으로 하게 된다.</p>
+      <div class="tools"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>알람</span></div>
+      <p class="fail">장애를 사용자가 먼저 알려준다. 원인을 찾을 단서가 없다.</p>
+    </div>
+  </div>
+  <p class="flowline"><b>① 만들까 → ② 검증할까 → ③ 올릴까 → ④ 배포할까 → ⑤ 운영할까 → ⑥ 볼까</b> &nbsp;그리고 ⑥에서 본 것이 다시 ①의 입력이 된다.</p>
+  <div class="box warn">
+    <h3>보안은 일곱 번째 칸이 아니다</h3>
+    <p>보안을 별도 칸으로 빼면 MECE가 깨진다. 보안은 칸이 아니라 <b>모든 칸에 내장</b>되는 성질이다. ① 코드 리뷰와 시크릿 관리, ② 보안 스캔, ③ 최소 권한 네트워크, ④ 승인 게이트와 서명된 이미지, ⑤ 접근 통제, ⑥ 감사 로그. “보안 담당이 따로 본다”가 아니라 각 단계가 자기 몫의 보안을 품는 구조다.</p>
+  </div>
+</section>
+
+<section id="argocd">
+  <div class="sec-head"><span class="sec-num">03</span><h2>ArgoCD 8항목의 재배치 — 4기능 MECE</h2></div>
+  <p>치트시트의 8개 항목은 나열이라 외우기 어렵다. 배포 칸 안에서 <b>기능</b> 기준으로 다시 나누면 네 칸이 된다. 정답을 정하고, 차이를 찾고, 차이를 없애고, 순서와 구조를 잡는 일이다.</p>
+  <div class="analogy">
+    <div><span class="big">설계도</span><span class="sub">Git 저장소<br>원하는 상태가 적힌 곳</span></div>
+    <div><span class="big">현장 감독</span><span class="sub">ArgoCD<br>설계도와 건물을 대조</span></div>
+    <div><span class="big">건물</span><span class="sub">Kubernetes 클러스터<br>실제로 돌아가는 것</span></div>
+    <div><span class="big">무단 변경</span><span class="sub">Drift<br>설계도와 달라진 부분</span></div>
+  </div>
+  <div class="funcs">
+    <div class="func">
+      <span class="tag">기능 A · DEFINE</span>
+      <h3>상태 정의 — 무엇이 정답인가</h3>
+      <ul>
+        <li><b>Git이 정답지</b> — 배포할 매니페스트는 Git에 적힌 내용이 기준이다. 클러스터에 직접 손대지 않고, 바꾸려면 Git을 바꾼다. 그래서 모든 변경에 커밋 기록이 남는다.</li>
+      </ul>
+      <p class="small muted">비유: 설계도를 고치지 않고 건물만 고치면, 다음 대조에서 감독이 되돌려 놓는다.</p>
+    </div>
+    <div class="func">
+      <span class="tag">기능 B · DETECT</span>
+      <h3>차이 감지 — 정답과 현실이 다른가</h3>
+      <ul>
+        <li><b>클러스터 감시·비교</b> — ArgoCD가 실제 상태를 계속 지켜보며 Git의 원하는 상태와 견준다. 다르면 OutOfSync로 표시된다.</li>
+        <li><b>건강 상태</b> — Healthy(정상), Progressing(진행 중), Degraded(나쁨)로 한눈에 보여준다. Pod가 떴는지 수준의 신호다.</li>
+      </ul>
+      <p class="small muted">비유: 감독이 설계도를 들고 건물을 돌며 다른 곳에 표시를 한다.</p>
+    </div>
+    <div class="func">
+      <span class="tag">기능 C · RECONCILE</span>
+      <h3>차이 해소 — 다르면 맞춘다</h3>
+      <ul>
+        <li><b>Sync</b> — Git 내용을 클러스터에 적용한다. 자동 동기화를 켜면 커밋이 곧 배포가 된다.</li>
+        <li><b>Self-heal</b> — 누군가 수동으로 바꾼 drift를 Git 상태로 되돌린다.</li>
+        <li><b>Rollback</b> — <code>git revert</code>로 커밋을 되돌리면 옛 버전이 다시 동기화된다. 롤백도 Git 기록으로 남는다.</li>
+      </ul>
+      <p class="small muted">비유: 무단 변경을 발견하면 설계도대로 원상복구한다.</p>
+    </div>
+    <div class="func">
+      <span class="tag">기능 D · ORDER</span>
+      <h3>순서와 구조 — 어떤 순서로, 어떻게 묶어서</h3>
+      <ul>
+        <li><b>App of Apps</b> — 부모 앱 하나가 자식 앱 전체를 관리한다. 앱이 수십 개로 늘어도 진입점은 하나다.</li>
+        <li><b>Sync waves · hooks</b> — DB 먼저, 앱 나중처럼 적용 순서를 제어한다. 마이그레이션 같은 사전·사후 작업도 건다.</li>
+      </ul>
+      <p class="small muted">비유: 기초 공사, 골조, 마감 순서를 정하고 동 전체를 한 도면으로 묶는다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="sec-head"><span class="sec-num">04</span><h2>조정 루프 — 한 번이 아니라 계속</h2></div>
+  <p>GitOps의 본질은 “배포 버튼”이 아니라 <b>조정(reconciliation) 루프</b>다. 원하는 상태와 실제 상태를 계속 견주고, 차이가 나면 줄이는 일을 멈추지 않는다. 단계를 눌러보면 각 자리에서 무슨 일이 일어나는지 볼 수 있다.</p>
+  <div class="loop-box">
+    <div class="loop" id="loopNodes">
+      <button class="node" data-step="0"><span class="ico">📐</span><span class="t">Git</span><span class="s">원하는 상태<br>desired state</span></button>
+      <span class="arrow">→</span>
+      <button class="node" data-step="1"><span class="ico">🔍</span><span class="t">비교</span><span class="s">원하는 vs 실제<br>diff</span></button>
+      <span class="arrow">→</span>
+      <button class="node" data-step="2"><span class="ico">⚖️</span><span class="t">차이 판단</span><span class="s">같으면 대기<br>다르면 조치</span></button>
+      <span class="arrow">→</span>
+      <button class="node" data-step="3"><span class="ico">🔄</span><span class="t">Sync</span><span class="s">차이를 적용<br>apply</span></button>
+      <span class="arrow">→</span>
+      <button class="node" data-step="4"><span class="ico">🏢</span><span class="t">클러스터</span><span class="s">실제 상태<br>live state</span></button>
+    </div>
+    <div class="loop-back">↩ &nbsp;감시는 멈추지 않는다 — 클러스터를 다시 읽어 비교로 돌아간다</div>
+    <div class="loop-desc" id="loopDesc"></div>
+  </div>
+  <p class="small muted">이 루프는 Kubernetes 자체의 동작 방식과 같다. 컨트롤러가 원하는 상태와 실제 상태를 견주며 맞추는 구조를, ArgoCD는 Git을 기준으로 한 단계 위에서 반복한다.</p>
+</section>
+
+<section id="caution">
+  <div class="sec-head"><span class="sec-num">05</span><h2>주의점 — 자동화는 실수도 자동화한다</h2></div>
+  <div class="cautions">
+    <div class="caution">
+      <h3>잘못된 커밋도 빠르게 전파된다</h3>
+      <p>auto-sync와 self-heal을 켜면 배포 속도가 빨라지는 만큼, 잘못된 변경도 같은 속도로 퍼진다. Git 쪽 리뷰와 승인 게이트가 배포 속도를 따라가야 한다.</p>
+    </div>
+    <div class="caution">
+      <h3>App of Apps의 blast radius</h3>
+      <p>부모 앱 하나가 전체를 관리하면 편하지만, 부모 설정이 잘못되면 자식 전체가 흔들린다. 편한 구조일수록 변경 범위를 나눠 적용해야 한다.</p>
+    </div>
+    <div class="caution">
+      <h3>Healthy ≠ SLO</h3>
+      <p>Healthy는 “Pod가 떴다”는 신호일 뿐, “사용자가 잘 쓴다”는 뜻이 아니다. 서비스 품질은 ⑥ 관측 칸의 SLO와 알람으로 따로 봐야 한다.</p>
+    </div>
+    <div class="caution">
+      <h3>시크릿을 Git에 넣지 않기</h3>
+      <p>Git이 정답지라고 비밀번호까지 Git에 적으면 안 된다. 시크릿은 별도 저장소에서 주입하고, Git에는 참조만 남긴다.</p>
+    </div>
+    <div class="caution">
+      <h3>Prune의 위험</h3>
+      <p>Git에서 지운 리소스를 클러스터에서도 지우는 prune은 편리하지만, 실수로 지운 매니페스트가 실제 삭제로 이어진다. 켜기 전에 삭제 범위를 확인해야 한다.</p>
+    </div>
+    <div class="caution">
+      <h3>수동 변경은 되돌아온다</h3>
+      <p>장애 중에 급히 클러스터를 직접 고쳐도 self-heal이 Git 상태로 되돌린다. 긴급 조치도 결국 Git에 기록해야 유지된다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="sec-head"><span class="sec-num">06</span><h2>지식 계층 연계</h2></div>
+  <p>이 지도는 따로 노는 지식이 아니다. 이미 만든 체계 위에 얹힌다.</p>
+  <div class="links">
+    <div class="link-card">
+      <h3><a href="https://jeonck.github.io/anthropic-agent-cornell/">앤트로픽 코넬노트</a></h3>
+      <p><b>9번 장기 작업</b> — 작업 일지와 Git 기록을 읽고 이어서 한다. 상태를 사람 머리가 아니라 기록에 두는 원리가 GitOps와 같다.</p>
+      <p><b>15번 피해 범위</b> — App of Apps와 auto-sync의 blast radius 설계에 닿는다.</p>
+      <p><b>12번 평가</b> — Healthy 표시와 실제 품질의 간격, 측정 신호를 믿는 범위의 문제다.</p>
+    </div>
+    <div class="link-card">
+      <h3><a href="https://jeonck.github.io/k8s-138-upgrade-checklist/">Kubernetes 1.38 체크리스트</a></h3>
+      <p><code>--dry-run=server</code>로 배포 전에 차이를 미리 깨뜨려 보는 것도 같은 계열이다. 조정 루프가 돌기 전에, 루프가 만들 결과를 먼저 검증한다.</p>
+    </div>
+    <div class="link-card">
+      <h3><a href="https://jeonck.github.io/2027-ai-outlook-playbook/">2027 AI 전망 플레이북</a></h3>
+      <p>에이전트 스웜 전망대로 실행은 위임하기 쉬워지지만, 병목은 명세와 검토로 옮겨간다. GitOps에서 리뷰 게이트가 중요해지는 이유와 같은 구조다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="sec-num">07</span><h2>면접 한 줄과 자가 점검</h2></div>
+  <div class="interview">“GitOps는 배포 도구가 아니라,<br>상태 조정 루프를 Git 기준으로 돌리는 운영 방식입니다.”</div>
+  <div id="quizArea"></div>
+  <div class="scorebar" id="scorebar">아직 풀지 않았다<small>선택지를 누르면 정답과 해설이 바로 보인다</small></div>
+</section>
+
+<footer>
+  <p><b>출처</b> — 원글: <a href="https://lnkd.in/p/gEsGAApM">DevOpsEngine, ArgoCD GitOps Cheatsheet (LinkedIn, 2026-12-29)</a> · 공식 문서: <a href="https://argo-cd.readthedocs.io/">Argo CD Documentation</a></p>
+  <p>원글의 8개 항목을 자기 말로 재서술하고 DevOps MECE 6칸 지도 안에 재배치했다. 도구 예시는 각 칸의 대표 예시이며 특정 제품 추천이 아니다.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  /* 조정 루프 */
+  var steps = [
+    {t:"1. Git — 원하는 상태", d:"배포할 모습이 매니페스트로 Git에 적혀 있다. 누가, 언제, 무엇을 바꿨는지 커밋 기록으로 남는다. 정답지는 여기 하나뿐이다."},
+    {t:"2. 비교 — 원하는 상태 vs 실제 상태", d:"ArgoCD가 클러스터의 실제 상태를 읽어 Git의 원하는 상태와 견준다. 이 비교는 한 번이 아니라 계속 반복된다."},
+    {t:"3. 차이 판단 — 같으면 대기, 다르면 조치", d:"같으면 Synced로 표시하고 기다린다. 다르면 OutOfSync다. 차이가 새 커밋 때문인지, 누군가의 수동 변경(drift) 때문인지가 여기서 갈린다."},
+    {t:"4. Sync — 차이를 적용", d:"Git 내용을 클러스터에 적용해 차이를 없앤다. auto-sync면 자동으로, 수동 모드면 사람이 승인한 뒤에 적용된다. sync waves로 적용 순서를 정할 수 있다."},
+    {t:"5. 클러스터 — 실제 상태", d:"적용 결과가 실제 상태가 된다. Healthy인지 Degraded인지 건강 신호가 여기서 나온다. 그리고 감시가 다시 시작되어 2번 비교로 돌아간다."}
+  ];
+  var nodes = document.querySelectorAll("#loopNodes .node");
+  var desc = document.getElementById("loopDesc");
+  function showStep(i){
+    nodes.forEach(function(n){ n.classList.toggle("active", +n.dataset.step === i); });
+    desc.innerHTML = "<h3>" + steps[i].t + "</h3><p>" + steps[i].d + "</p>";
+  }
+  nodes.forEach(function(n){
+    n.addEventListener("click", function(){ showStep(+n.dataset.step); });
+  });
+  showStep(0);
+
+  /* 퀴즈 */
+  var quiz = [
+    {q:"클러스터에서 누군가 설정을 수동으로 바꿔 drift가 생겼다. self-heal이 켜져 있으면?",
+     opts:["그대로 유지된다","Git 상태로 되돌아간다","ArgoCD가 멈춘다"], ans:1,
+     ex:"self-heal은 drift를 Git의 원하는 상태로 되돌린다. 긴급 조치를 유지하려면 Git에도 기록해야 한다."},
+    {q:"GitOps에서 롤백하는 방법은?",
+     opts:["클러스터에 옛 YAML을 직접 apply한다","git revert로 커밋을 되돌린다","Pod를 재시작한다"], ans:1,
+     ex:"커밋을 되돌리면 원하는 상태가 옛 버전이 되고, 조정 루프가 클러스터를 그 상태로 맞춘다. 롤백도 기록으로 남는다."},
+    {q:"ArgoCD의 Healthy 표시가 보장하는 것은?",
+     opts:["사용자 SLO를 만족한다","리소스가 정상적으로 떠 있다","비용이 최적이다"], ans:1,
+     ex:"Healthy는 Pod가 떴다는 수준의 신호다. 서비스 품질은 관측 칸의 SLO와 알람으로 따로 확인해야 한다."},
+    {q:"DevOps MECE 지도에서 보안의 위치는?",
+     opts:["일곱 번째 칸","배포 칸에만 있다","모든 칸에 내장된다"], ans:2,
+     ex:"보안은 칸이 아니라 성질이다. 리뷰, 스캔, 최소 권한, 승인 게이트, 감사 로그처럼 각 단계가 자기 몫을 품는다."},
+    {q:"ArgoCD는 6칸 중 어느 칸의 도구인가?",
+     opts:["② 어떻게 검증할까","④ 어떻게 배포할까","⑥ 어떻게 볼까"], ans:1,
+     ex:"ArgoCD는 배포 칸에서 원하는 상태와 실제 상태의 차이를 줄이는 일만 한다. 빌드·테스트·관측은 다른 칸의 일이다."}
+  ];
+  var area = document.getElementById("quizArea");
+  var scorebar = document.getElementById("scorebar");
+  var answered = 0, score = 0;
+  quiz.forEach(function(item, qi){
+    var box = document.createElement("div");
+    box.className = "quiz";
+    var html = '<div class="qn">문항 ' + (qi+1) + " / " + quiz.length + '</div>' +
+               '<div class="qt">' + item.q + '</div><div class="opts">';
+    item.opts.forEach(function(o, oi){
+      html += '<button class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + "</button>";
+    });
+    html += '</div><div class="explain" id="ex-' + qi + '"></div>';
+    box.innerHTML = html;
+    area.appendChild(box);
+  });
+  area.addEventListener("click", function(e){
+    var btn = e.target.closest(".opt");
+    if(!btn || btn.disabled) return;
+    var qi = +btn.dataset.q, oi = +btn.dataset.o;
+    var item = quiz[qi];
+    var siblings = area.querySelectorAll('.opt[data-q="' + qi + '"]');
+    siblings.forEach(function(b){
+      b.disabled = true;
+      if(+b.dataset.o === item.ans) b.classList.add("correct");
+    });
+    if(oi === item.ans){ score++; }
+    else { btn.classList.add("wrong"); }
+    var ex = document.getElementById("ex-" + qi);
+    ex.innerHTML = "<b>" + (oi === item.ans ? "정답. " : "오답. ") + "</b>" + item.ex;
+    ex.classList.add("show");
+    answered++;
+    if(answered === quiz.length){
+      var msg = score === quiz.length ? "전부 맞혔다. 지도가 머리에 들어간 상태다."
+        : score >= 3 ? "핵심은 잡았다. 틀린 문항의 해설만 다시 보면 된다."
+        : "지도 6칸과 4기능을 한 번 더 훑고 다시 풀어보자.";
+      scorebar.innerHTML = score + " / " + quiz.length + "점<small>" + msg + "</small>";
+    } else {
+      scorebar.innerHTML = answered + "문항 완료 · 현재 " + score + "점<small>남은 문항을 마저 풀어보자</small>";
+    }
+  });
+})();
+</script>
+</body>
+</html>
