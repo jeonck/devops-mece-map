@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevOps MECE 지도 — ArgoCD는 어디에 있는가</title>
-<meta name="description" content="ArgoCD GitOps 치트시트를 DevOps 전체 6칸 MECE 분류 안에 배치해 쉽게 설명하는 지도.">
+<title>The DevOps MECE Map — Where Does ArgoCD Fit?</title>
+<meta name="description" content="A map that places an ArgoCD GitOps cheat sheet inside a six-cell MECE breakdown of all of DevOps, explained in plain terms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -58,7 +58,21 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .box.gold{border-left:5px solid var(--gold)}
 .box h3{margin-top:0}
 
-/* 6칸 지도 */
+/* language toggle */
+.lang-toggle{
+  position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:0;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:3px;box-shadow:0 4px 16px rgba(80,60,30,.14);
+}
+.lang-toggle button{
+  font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  border:0;background:transparent;color:var(--muted);
+  padding:4px 14px;border-radius:999px;transition:all .12s;
+}
+.lang-toggle button:hover{color:var(--accent)}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+
+/* six-cell map */
 .map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
 .cell{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -73,7 +87,8 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .cell p{font-size:15.5px;margin:8px 0}
 .cell .q{font-weight:700;color:var(--accent2);font-size:15px}
 .cell .fail{font-size:14.5px;color:var(--accent);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
-.cell .fail::before{content:"실패하면 — ";font-weight:700}
+html[lang="en"] .cell .fail::before{content:"If it fails — ";font-weight:700}
+html[lang="ko"] .cell .fail::before{content:"실패하면 — ";font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .tools span{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
 .cell.here{
@@ -88,7 +103,7 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .flowline{text-align:center;color:var(--muted);font-size:14.5px;margin:14px 0 0}
 .flowline b{color:var(--ink)}
 
-/* 4기능 */
+/* four functions */
 .funcs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .func{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
 .func .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:.08em}
@@ -101,7 +116,7 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .analogy .big{font-size:21px;font-weight:700;display:block}
 .analogy .sub{font-size:13.5px;color:var(--muted)}
 
-/* 조정 루프 */
+/* reconciliation loop */
 .loop-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px 16px}
 .loop{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
 .node{
@@ -123,13 +138,13 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .loop-desc h3{margin:0 0 4px;font-size:18px}
 .loop-desc p{margin:4px 0;font-size:15.5px}
 
-/* 주의점 */
+/* cautions */
 .cautions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .caution{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px}
 .caution h3{margin:0 0 4px;font-size:17px}
 .caution p{font-size:15px;margin:4px 0}
 
-/* 연계 */
+/* knowledge links */
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .link-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
 .link-card h3{margin:0 0 6px;font-size:17px}
@@ -137,7 +152,7 @@ code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba
 .link-card a{color:var(--accent);font-weight:700;text-decoration:none}
 .link-card a:hover{text-decoration:underline}
 
-/* 퀴즈 */
+/* quiz */
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0}
 .quiz .qn{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);font-weight:600}
 .quiz .qt{font-weight:700;font-size:18px;margin:4px 0 12px}
@@ -177,7 +192,7 @@ footer a{color:var(--accent)}
 }
 @media print{
   body{background:#fff;font-size:13px}
-  nav.toc,.opt:hover{display:none}
+  nav.toc,.opt:hover,.lang-toggle{display:none}
   .cell,.func,.box,.quiz,.loop-box{box-shadow:none;break-inside:avoid}
   section{margin-top:34px}
   a{color:var(--ink);text-decoration:none}
@@ -185,306 +200,532 @@ footer a{color:var(--accent)}
 </style>
 </head>
 <body>
+<div class="lang-toggle" role="group" aria-label="Language / 언어">
+  <button type="button" id="langEn" aria-pressed="true">EN</button>
+  <button type="button" id="langKo" aria-pressed="false">한국어</button>
+</div>
 <div class="wrap">
 
 <header>
-  <div class="kicker">지식 채널 · DEVOPS MAP</div>
-  <h1>DevOps MECE 지도<br>ArgoCD는 어디에 있는가</h1>
-  <p class="subtitle">ArgoCD GitOps 치트시트 8개 항목을 외우기 전에, DevOps 전체 지도에서 그 자리가 어디인지부터 잡는 페이지.</p>
-  <div class="oneline">“Git에 적힌 게 클러스터에서 돌아야 한다.”
-    <small>GitOps의 핵심 한 줄. 정답지는 Git, 클러스터는 그 답을 따라가는 쪽이다.</small>
+  <div class="kicker" data-i18n="kicker">KNOWLEDGE CHANNEL · DEVOPS MAP</div>
+  <h1 data-i18n="h1">The DevOps MECE Map<br>Where Does ArgoCD Fit?</h1>
+  <p class="subtitle" data-i18n="subtitle">Before memorizing the eight items on an ArgoCD GitOps cheat sheet, this page first pins down where they sit on the full DevOps map.</p>
+  <div class="oneline" data-i18n="oneline">“What is written in Git should be running in the cluster.”
+    <small>GitOps in one line. Git holds the answer key; the cluster follows it.</small>
   </div>
   <nav class="toc">
-    <a href="#mece">1. MECE 기준</a><a href="#map">2. 6칸 지도</a><a href="#argocd">3. ArgoCD 4기능</a>
-    <a href="#loop">4. 조정 루프</a><a href="#caution">5. 주의점</a><a href="#links">6. 지식 연계</a><a href="#quiz">7. 자가 점검</a>
+    <a href="#mece" data-i18n="toc1">1. The MECE Rule</a><a href="#map" data-i18n="toc2">2. Six-Cell Map</a><a href="#argocd" data-i18n="toc3">3. ArgoCD: Four Functions</a>
+    <a href="#loop" data-i18n="toc4">4. Reconciliation Loop</a><a href="#caution" data-i18n="toc5">5. Cautions</a><a href="#links" data-i18n="toc6">6. Knowledge Links</a><a href="#quiz" data-i18n="toc7">7. Self-Check</a>
   </nav>
 </header>
 
 <section id="mece">
-  <div class="sec-head"><span class="sec-num">01</span><h2>한눈에 — MECE로 나누는 법</h2></div>
-  <p><b>MECE</b>는 “겹치지 않고(Mutually Exclusive), 빠짐없이(Collectively Exhaustive)” 나눈다는 뜻이다. 분류가 MECE하려면 먼저 <b>기준 하나</b>를 정해야 한다. 기준이 두 개 섞이면 칸이 겹치고, 기준이 흐리면 빠지는 게 생긴다.</p>
-  <p>DevOps의 기준은 <b>“코드가 사용자에게 닿기까지의 단계”</b>로 잡는다. 코드가 태어나서, 검증받고, 올라갈 땅이 준비되고, 배포되고, 운영되고, 관찰되는 흐름이다. 이 기준이면 모든 DevOps 도구와 일이 여섯 칸 중 정확히 하나에 들어간다.</p>
+  <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="s1h">At a Glance — How to Split with MECE</h2></div>
+  <p data-i18n="s1p1"><b>MECE</b> means splitting things so they are “Mutually Exclusive” (no overlap) and “Collectively Exhaustive” (nothing left out). For a breakdown to be MECE, you first need <b>one single criterion</b>. Mix two criteria and the cells overlap; keep the criterion vague and things fall through the cracks.</p>
+  <p data-i18n="s1p2">For DevOps, the criterion is <b>“the stages code passes through on its way to the user.”</b> Code is born, gets verified, the ground it will run on is prepared, it is deployed, operated, and observed. With this criterion, every DevOps tool and task lands in exactly one of six cells.</p>
   <div class="box gold">
-    <h3>그래서 ArgoCD의 자리는?</h3>
-    <p>ArgoCD는 <b>④ 어떻게 배포할까</b> 칸의 도구다. 빌드도, 테스트도, 모니터링도 하지 않는다. “Git에 적힌 원하는 상태”와 “클러스터의 실제 상태”의 차이를 줄이는 일, 그것 하나만 한다. 도구의 자리가 보이면 그 도구가 <b>하지 않는 일</b>도 같이 보인다.</p>
+    <h3 data-i18n="s1bh">So where does ArgoCD sit?</h3>
+    <p data-i18n="s1bp">ArgoCD is a tool for cell <b>④ How do we deploy?</b> It does not build, test, or monitor. It does one thing: shrink the gap between the “desired state written in Git” and the “actual state of the cluster.” Once you see where a tool sits, you also see what it <b>does not do</b>.</p>
   </div>
 </section>
 
 <section id="map">
-  <div class="sec-head"><span class="sec-num">02</span><h2>DevOps MECE 6칸 지도</h2></div>
-  <p class="muted">왼쪽 위에서 오른쪽 아래로, 코드가 사용자에게 닿는 순서다. 각 칸마다 핵심 질문 하나와, 그 칸이 실패하면 생기는 일을 붙였다.</p>
+  <div class="sec-head"><span class="sec-num">02</span><h2 data-i18n="s2h">The DevOps MECE Map: Six Cells</h2></div>
+  <p class="muted" data-i18n="s2intro">Top-left to bottom-right, in the order code reaches the user. Each cell carries one core question and what happens when that cell fails.</p>
   <div class="map">
     <div class="cell">
-      <span class="no">칸 1</span>
-      <h3>무엇을 만들까</h3><span class="en">PLAN · CODE</span>
-      <p class="q">핵심 질문: 무엇을, 왜 만드는가?</p>
-      <p>요구사항을 정하고 코드를 쓴다. 모든 변경의 출발점이라, 여기서의 결정이 뒤 칸 전체의 비용을 정한다.</p>
-      <div class="tools"><span>Git</span><span>GitHub</span><span>Jira</span><span>코드 리뷰</span></div>
-      <p class="fail">안 쓸 기능을 만들거나, 리뷰 없이 나쁜 코드가 뒤로 흘러간다.</p>
+      <span class="no" data-i18n="c1no">Cell 1</span>
+      <h3 data-i18n="c1t">What to Build</h3><span class="en">PLAN · CODE</span>
+      <p class="q" data-i18n="c1q">Core question: What are we building, and why?</p>
+      <p data-i18n="c1p">Define requirements and write the code. Every change starts here, so decisions made here set the cost of every later cell.</p>
+      <div class="tools"><span>Git</span><span>GitHub</span><span>Jira</span><span data-i18n="c1tool">Code review</span></div>
+      <p class="fail" data-i18n="c1f">You build features nobody uses, or bad code flows downstream without review.</p>
     </div>
     <div class="cell">
-      <span class="no">칸 2</span>
-      <h3>어떻게 검증할까</h3><span class="en">BUILD · TEST · CI</span>
-      <p class="q">핵심 질문: 이 코드, 내보내도 되는가?</p>
-      <p>빌드하고, 테스트하고, 보안 스캔을 돌린다. 사람이 눈으로 보는 대신 기계가 매번 같은 기준으로 검사한다.</p>
+      <span class="no" data-i18n="c2no">Cell 2</span>
+      <h3 data-i18n="c2t">How to Verify</h3><span class="en">BUILD · TEST · CI</span>
+      <p class="q" data-i18n="c2q">Core question: Is this code safe to ship?</p>
+      <p data-i18n="c2p">Build it, test it, run security scans. Instead of eyeballing, machines check against the same standard every time.</p>
       <div class="tools"><span>GitHub Actions</span><span>GitLab CI</span><span>JUnit</span><span>Trivy</span></div>
-      <p class="fail">깨진 코드가 배포 칸까지 통과해 사용자에게 닿는다.</p>
+      <p class="fail" data-i18n="c2f">Broken code slips through to the deploy cell and reaches users.</p>
     </div>
     <div class="cell">
-      <span class="no">칸 3</span>
-      <h3>어디에 올릴까</h3><span class="en">INFRASTRUCTURE · IaC</span>
-      <p class="q">핵심 질문: 코드가 살 땅은 준비됐는가?</p>
-      <p>클러스터, 네트워크, 데이터베이스 같은 땅을 코드로 선언해 만든다. 손으로 클릭해 만든 인프라는 재현이 안 된다.</p>
+      <span class="no" data-i18n="c3no">Cell 3</span>
+      <h3 data-i18n="c3t">Where to Run It</h3><span class="en">INFRASTRUCTURE · IaC</span>
+      <p class="q" data-i18n="c3q">Core question: Is the ground the code will live on ready?</p>
+      <p data-i18n="c3p">Declare clusters, networks, and databases as code and create them from that declaration. Infrastructure clicked together by hand cannot be reproduced.</p>
       <div class="tools"><span>Terraform</span><span>AKS / EKS</span><span>VPC</span><span>Helm</span></div>
-      <p class="fail">환경마다 설정이 달라 “내 컴퓨터에선 됐는데”가 된다.</p>
+      <p class="fail" data-i18n="c3f">Every environment is configured differently, and you get “it worked on my machine.”</p>
     </div>
     <div class="cell here">
-      <span class="badge">ArgoCD는 여기</span>
-      <span class="no">칸 4</span>
-      <h3>어떻게 배포할까</h3><span class="en">RELEASE · DEPLOY · GITOPS</span>
-      <p class="q">핵심 질문: 검증된 코드를 어떻게 안전하게 내보내는가?</p>
-      <p>새 버전을 클러스터에 반영하고, 문제가 생기면 되돌린다. GitOps에서는 Git이 정답지이고 ArgoCD가 그 답대로 맞춘다.</p>
-      <div class="tools"><span>ArgoCD</span><span>GitOps</span><span>Argo Rollouts</span><span>카나리 배포</span></div>
-      <p class="fail">배포가 수작업이 되어 느리고, 누가 뭘 바꿨는지 기록이 없다.</p>
+      <span class="badge" data-i18n="c4badge">ArgoCD is here</span>
+      <span class="no" data-i18n="c4no">Cell 4</span>
+      <h3 data-i18n="c4t">How to Deploy</h3><span class="en">RELEASE · DEPLOY · GITOPS</span>
+      <p class="q" data-i18n="c4q">Core question: How do we ship verified code safely?</p>
+      <p data-i18n="c4p">Roll the new version into the cluster, and roll it back if something goes wrong. In GitOps, Git is the answer key and ArgoCD makes the cluster match it.</p>
+      <div class="tools"><span>ArgoCD</span><span>GitOps</span><span>Argo Rollouts</span><span data-i18n="c4tool">Canary deploy</span></div>
+      <p class="fail" data-i18n="c4f">Deploys become manual and slow, with no record of who changed what.</p>
     </div>
     <div class="cell">
-      <span class="no">칸 5</span>
-      <h3>어떻게 운영할까</h3><span class="en">OPERATE · SRE</span>
-      <p class="q">핵심 질문: 돌아가는 서비스를 어떻게 지키는가?</p>
-      <p>장애에 대응하고, 용량을 계획하고, 비용을 관리한다. 배포 이후의 긴 시간을 책임지는 칸이다.</p>
-      <div class="tools"><span>SLO</span><span>온콜</span><span>오토스케일링</span><span>비용 관리</span></div>
-      <p class="fail">장애가 나도 대응이 늦고, 같은 사고가 반복된다.</p>
+      <span class="no" data-i18n="c5no">Cell 5</span>
+      <h3 data-i18n="c5t">How to Operate</h3><span class="en">OPERATE · SRE</span>
+      <p class="q" data-i18n="c5q">Core question: How do we protect a running service?</p>
+      <p data-i18n="c5p">Respond to incidents, plan capacity, and manage cost. This cell owns the long stretch of time after deployment.</p>
+      <div class="tools"><span>SLO</span><span data-i18n="c5tool1">On-call</span><span data-i18n="c5tool2">Autoscaling</span><span data-i18n="c5tool3">Cost management</span></div>
+      <p class="fail" data-i18n="c5f">Incidents get a slow response, and the same accident repeats.</p>
     </div>
     <div class="cell">
-      <span class="no">칸 6</span>
-      <h3>어떻게 볼까</h3><span class="en">OBSERVE</span>
-      <p class="q">핵심 질문: 지금 무슨 일이 일어나는지 아는가?</p>
-      <p>메트릭, 로그, 트레이스로 시스템의 상태를 본다. 보이지 않으면 운영도, 개선도 감으로 하게 된다.</p>
-      <div class="tools"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>알람</span></div>
-      <p class="fail">장애를 사용자가 먼저 알려준다. 원인을 찾을 단서가 없다.</p>
+      <span class="no" data-i18n="c6no">Cell 6</span>
+      <h3 data-i18n="c6t">How to Observe</h3><span class="en">OBSERVE</span>
+      <p class="q" data-i18n="c6q">Core question: Do we know what is happening right now?</p>
+      <p data-i18n="c6p">Watch the system through metrics, logs, and traces. If you cannot see it, operations and improvement both run on gut feeling.</p>
+      <div class="tools"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span data-i18n="c6tool">Alerts</span></div>
+      <p class="fail" data-i18n="c6f">Users report the outage before you notice it, and there are no clues to find the cause.</p>
     </div>
   </div>
-  <p class="flowline"><b>① 만들까 → ② 검증할까 → ③ 올릴까 → ④ 배포할까 → ⑤ 운영할까 → ⑥ 볼까</b> &nbsp;그리고 ⑥에서 본 것이 다시 ①의 입력이 된다.</p>
+  <p class="flowline" data-i18n="flowline"><b>① Build → ② Verify → ③ Run → ④ Deploy → ⑤ Operate → ⑥ Observe</b> &nbsp;and what you see in ⑥ becomes input to ① again.</p>
   <div class="box warn">
-    <h3>보안은 일곱 번째 칸이 아니다</h3>
-    <p>보안을 별도 칸으로 빼면 MECE가 깨진다. 보안은 칸이 아니라 <b>모든 칸에 내장</b>되는 성질이다. ① 코드 리뷰와 시크릿 관리, ② 보안 스캔, ③ 최소 권한 네트워크, ④ 승인 게이트와 서명된 이미지, ⑤ 접근 통제, ⑥ 감사 로그. “보안 담당이 따로 본다”가 아니라 각 단계가 자기 몫의 보안을 품는 구조다.</p>
+    <h3 data-i18n="secbh">Security is not a seventh cell</h3>
+    <p data-i18n="secbp">Pull security out into its own cell and MECE breaks. Security is not a cell; it is a property <b>built into every cell</b>. ① Code review and secrets management, ② security scanning, ③ least-privilege networking, ④ approval gates and signed images, ⑤ access control, ⑥ audit logs. It is not “the security team checks separately” — each stage carries its own share of security.</p>
   </div>
 </section>
 
 <section id="argocd">
-  <div class="sec-head"><span class="sec-num">03</span><h2>ArgoCD 8항목의 재배치 — 4기능 MECE</h2></div>
-  <p>치트시트의 8개 항목은 나열이라 외우기 어렵다. 배포 칸 안에서 <b>기능</b> 기준으로 다시 나누면 네 칸이 된다. 정답을 정하고, 차이를 찾고, 차이를 없애고, 순서와 구조를 잡는 일이다.</p>
+  <div class="sec-head"><span class="sec-num">03</span><h2 data-i18n="s3h">Rearranging ArgoCD's Eight Items — Four Functions, MECE</h2></div>
+  <p data-i18n="s3intro">The cheat sheet's eight items are just a list, hard to memorize. Split them again inside the deploy cell, this time by <b>function</b>, and you get four cells: define the answer, find the gap, close the gap, and control order and structure.</p>
   <div class="analogy">
-    <div><span class="big">설계도</span><span class="sub">Git 저장소<br>원하는 상태가 적힌 곳</span></div>
-    <div><span class="big">현장 감독</span><span class="sub">ArgoCD<br>설계도와 건물을 대조</span></div>
-    <div><span class="big">건물</span><span class="sub">Kubernetes 클러스터<br>실제로 돌아가는 것</span></div>
-    <div><span class="big">무단 변경</span><span class="sub">Drift<br>설계도와 달라진 부분</span></div>
+    <div><span class="big" data-i18n="a1t">Blueprint</span><span class="sub" data-i18n="a1s">Git repository<br>where the desired state is written</span></div>
+    <div><span class="big" data-i18n="a2t">Site Supervisor</span><span class="sub" data-i18n="a2s">ArgoCD<br>compares blueprint and building</span></div>
+    <div><span class="big" data-i18n="a3t">Building</span><span class="sub" data-i18n="a3s">Kubernetes cluster<br>what actually runs</span></div>
+    <div><span class="big" data-i18n="a4t">Unauthorized Change</span><span class="sub" data-i18n="a4s">Drift<br>where reality differs from the blueprint</span></div>
   </div>
   <div class="funcs">
     <div class="func">
-      <span class="tag">기능 A · DEFINE</span>
-      <h3>상태 정의 — 무엇이 정답인가</h3>
+      <span class="tag" data-i18n="faTag">Function A · DEFINE</span>
+      <h3 data-i18n="faH">Define State — What Is the Answer?</h3>
       <ul>
-        <li><b>Git이 정답지</b> — 배포할 매니페스트는 Git에 적힌 내용이 기준이다. 클러스터에 직접 손대지 않고, 바꾸려면 Git을 바꾼다. 그래서 모든 변경에 커밋 기록이 남는다.</li>
+        <li data-i18n="faLi1"><b>Git is the answer key</b> — the manifests in Git are the standard for what gets deployed. You do not touch the cluster directly; to change something, you change Git. That is why every change leaves a commit record.</li>
       </ul>
-      <p class="small muted">비유: 설계도를 고치지 않고 건물만 고치면, 다음 대조에서 감독이 되돌려 놓는다.</p>
+      <p class="small muted" data-i18n="faNote">Analogy: change the building without changing the blueprint, and at the next inspection the supervisor puts it back.</p>
     </div>
     <div class="func">
-      <span class="tag">기능 B · DETECT</span>
-      <h3>차이 감지 — 정답과 현실이 다른가</h3>
+      <span class="tag" data-i18n="fbTag">Function B · DETECT</span>
+      <h3 data-i18n="fbH">Detect the Gap — Does Reality Match the Answer?</h3>
       <ul>
-        <li><b>클러스터 감시·비교</b> — ArgoCD가 실제 상태를 계속 지켜보며 Git의 원하는 상태와 견준다. 다르면 OutOfSync로 표시된다.</li>
-        <li><b>건강 상태</b> — Healthy(정상), Progressing(진행 중), Degraded(나쁨)로 한눈에 보여준다. Pod가 떴는지 수준의 신호다.</li>
+        <li data-i18n="fbLi1"><b>Watch and compare the cluster</b> — ArgoCD keeps watching the actual state and compares it with the desired state in Git. If they differ, it shows OutOfSync.</li>
+        <li data-i18n="fbLi2"><b>Health status</b> — shown at a glance as Healthy, Progressing, or Degraded. It is a signal at the level of “did the Pods come up?”</li>
       </ul>
-      <p class="small muted">비유: 감독이 설계도를 들고 건물을 돌며 다른 곳에 표시를 한다.</p>
+      <p class="small muted" data-i18n="fbNote">Analogy: the supervisor walks the building with the blueprint, marking every place that differs.</p>
     </div>
     <div class="func">
-      <span class="tag">기능 C · RECONCILE</span>
-      <h3>차이 해소 — 다르면 맞춘다</h3>
+      <span class="tag" data-i18n="fcTag">Function C · RECONCILE</span>
+      <h3 data-i18n="fcH">Close the Gap — If It Differs, Fix It</h3>
       <ul>
-        <li><b>Sync</b> — Git 내용을 클러스터에 적용한다. 자동 동기화를 켜면 커밋이 곧 배포가 된다.</li>
-        <li><b>Self-heal</b> — 누군가 수동으로 바꾼 drift를 Git 상태로 되돌린다.</li>
-        <li><b>Rollback</b> — <code>git revert</code>로 커밋을 되돌리면 옛 버전이 다시 동기화된다. 롤백도 Git 기록으로 남는다.</li>
+        <li data-i18n="fcLi1"><b>Sync</b> — applies what is in Git to the cluster. Turn on auto-sync and a commit becomes a deployment.</li>
+        <li data-i18n="fcLi2"><b>Self-heal</b> — reverts manual changes (drift) back to the Git state.</li>
+        <li data-i18n="fcLi3"><b>Rollback</b> — revert the commit with <code>git revert</code> and the old version syncs again. The rollback itself stays in Git history.</li>
       </ul>
-      <p class="small muted">비유: 무단 변경을 발견하면 설계도대로 원상복구한다.</p>
+      <p class="small muted" data-i18n="fcNote">Analogy: find an unauthorized change, and restore the building to the blueprint.</p>
     </div>
     <div class="func">
-      <span class="tag">기능 D · ORDER</span>
-      <h3>순서와 구조 — 어떤 순서로, 어떻게 묶어서</h3>
+      <span class="tag" data-i18n="fdTag">Function D · ORDER</span>
+      <h3 data-i18n="fdH">Order and Structure — In What Sequence, Grouped How?</h3>
       <ul>
-        <li><b>App of Apps</b> — 부모 앱 하나가 자식 앱 전체를 관리한다. 앱이 수십 개로 늘어도 진입점은 하나다.</li>
-        <li><b>Sync waves · hooks</b> — DB 먼저, 앱 나중처럼 적용 순서를 제어한다. 마이그레이션 같은 사전·사후 작업도 건다.</li>
+        <li data-i18n="fdLi1"><b>App of Apps</b> — one parent app manages all the child apps. Even with dozens of apps, there is a single entry point.</li>
+        <li data-i18n="fdLi2"><b>Sync waves · hooks</b> — control apply order, such as database first and app later. Pre- and post-jobs like migrations hook in here too.</li>
       </ul>
-      <p class="small muted">비유: 기초 공사, 골조, 마감 순서를 정하고 동 전체를 한 도면으로 묶는다.</p>
+      <p class="small muted" data-i18n="fdNote">Analogy: set the order — foundation, frame, finishing — and bind the whole complex into one drawing.</p>
     </div>
   </div>
 </section>
 
 <section id="loop">
-  <div class="sec-head"><span class="sec-num">04</span><h2>조정 루프 — 한 번이 아니라 계속</h2></div>
-  <p>GitOps의 본질은 “배포 버튼”이 아니라 <b>조정(reconciliation) 루프</b>다. 원하는 상태와 실제 상태를 계속 견주고, 차이가 나면 줄이는 일을 멈추지 않는다. 단계를 눌러보면 각 자리에서 무슨 일이 일어나는지 볼 수 있다.</p>
+  <div class="sec-head"><span class="sec-num">04</span><h2 data-i18n="s4h">The Reconciliation Loop — Not Once, but Continuously</h2></div>
+  <p data-i18n="s4intro">The essence of GitOps is not a “deploy button” but a <b>reconciliation loop</b>. It keeps comparing the desired state with the actual state, and never stops shrinking any gap it finds. Click a step to see what happens there.</p>
   <div class="loop-box">
     <div class="loop" id="loopNodes">
-      <button class="node" data-step="0"><span class="ico">📐</span><span class="t">Git</span><span class="s">원하는 상태<br>desired state</span></button>
+      <button class="node" data-step="0"><span class="ico">📐</span><span class="t">Git</span><span class="s" data-i18n="n0s">desired state</span></button>
       <span class="arrow">→</span>
-      <button class="node" data-step="1"><span class="ico">🔍</span><span class="t">비교</span><span class="s">원하는 vs 실제<br>diff</span></button>
+      <button class="node" data-step="1"><span class="ico">🔍</span><span class="t" data-i18n="n1t">Compare</span><span class="s" data-i18n="n1s">desired vs actual<br>diff</span></button>
       <span class="arrow">→</span>
-      <button class="node" data-step="2"><span class="ico">⚖️</span><span class="t">차이 판단</span><span class="s">같으면 대기<br>다르면 조치</span></button>
+      <button class="node" data-step="2"><span class="ico">⚖️</span><span class="t" data-i18n="n2t">Judge the Gap</span><span class="s" data-i18n="n2s">same: wait<br>different: act</span></button>
       <span class="arrow">→</span>
-      <button class="node" data-step="3"><span class="ico">🔄</span><span class="t">Sync</span><span class="s">차이를 적용<br>apply</span></button>
+      <button class="node" data-step="3"><span class="ico">🔄</span><span class="t">Sync</span><span class="s" data-i18n="n3s">apply the gap<br>apply</span></button>
       <span class="arrow">→</span>
-      <button class="node" data-step="4"><span class="ico">🏢</span><span class="t">클러스터</span><span class="s">실제 상태<br>live state</span></button>
+      <button class="node" data-step="4"><span class="ico">🏢</span><span class="t" data-i18n="n4t">Cluster</span><span class="s" data-i18n="n4s">actual state<br>live state</span></button>
     </div>
-    <div class="loop-back">↩ &nbsp;감시는 멈추지 않는다 — 클러스터를 다시 읽어 비교로 돌아간다</div>
+    <div class="loop-back" data-i18n="loopBack">↩ &nbsp;Watching never stops — it re-reads the cluster and returns to Compare</div>
     <div class="loop-desc" id="loopDesc"></div>
   </div>
-  <p class="small muted">이 루프는 Kubernetes 자체의 동작 방식과 같다. 컨트롤러가 원하는 상태와 실제 상태를 견주며 맞추는 구조를, ArgoCD는 Git을 기준으로 한 단계 위에서 반복한다.</p>
+  <p class="small muted" data-i18n="s4note">This loop is the same way Kubernetes itself works. ArgoCD repeats, one level up and anchored on Git, the structure where a controller compares desired and actual state and reconciles them.</p>
 </section>
 
 <section id="caution">
-  <div class="sec-head"><span class="sec-num">05</span><h2>주의점 — 자동화는 실수도 자동화한다</h2></div>
+  <div class="sec-head"><span class="sec-num">05</span><h2 data-i18n="s5h">Cautions — Automation Automates Mistakes Too</h2></div>
   <div class="cautions">
     <div class="caution">
-      <h3>잘못된 커밋도 빠르게 전파된다</h3>
-      <p>auto-sync와 self-heal을 켜면 배포 속도가 빨라지는 만큼, 잘못된 변경도 같은 속도로 퍼진다. Git 쪽 리뷰와 승인 게이트가 배포 속도를 따라가야 한다.</p>
+      <h3 data-i18n="w1h">A bad commit propagates just as fast</h3>
+      <p data-i18n="w1p">With auto-sync and self-heal on, deployments get faster — and a bad change spreads at the same speed. Review and approval gates on the Git side have to keep up with deploy speed.</p>
     </div>
     <div class="caution">
-      <h3>App of Apps의 blast radius</h3>
-      <p>부모 앱 하나가 전체를 관리하면 편하지만, 부모 설정이 잘못되면 자식 전체가 흔들린다. 편한 구조일수록 변경 범위를 나눠 적용해야 한다.</p>
+      <h3 data-i18n="w2h">The blast radius of App of Apps</h3>
+      <p data-i18n="w2p">One parent app managing everything is convenient, but a bad parent configuration shakes every child. The more convenient the structure, the more carefully you should split changes when applying them.</p>
     </div>
     <div class="caution">
-      <h3>Healthy ≠ SLO</h3>
-      <p>Healthy는 “Pod가 떴다”는 신호일 뿐, “사용자가 잘 쓴다”는 뜻이 아니다. 서비스 품질은 ⑥ 관측 칸의 SLO와 알람으로 따로 봐야 한다.</p>
+      <h3 data-i18n="w3h">Healthy ≠ SLO</h3>
+      <p data-i18n="w3p">Healthy only signals “the Pods are up,” not “users are being served well.” Service quality must be checked separately with SLOs and alerts in cell ⑥, Observe.</p>
     </div>
     <div class="caution">
-      <h3>시크릿을 Git에 넣지 않기</h3>
-      <p>Git이 정답지라고 비밀번호까지 Git에 적으면 안 된다. 시크릿은 별도 저장소에서 주입하고, Git에는 참조만 남긴다.</p>
+      <h3 data-i18n="w4h">Do not put secrets in Git</h3>
+      <p data-i18n="w4p">Git being the answer key does not mean passwords belong in Git. Inject secrets from a separate store and leave only references in Git.</p>
     </div>
     <div class="caution">
-      <h3>Prune의 위험</h3>
-      <p>Git에서 지운 리소스를 클러스터에서도 지우는 prune은 편리하지만, 실수로 지운 매니페스트가 실제 삭제로 이어진다. 켜기 전에 삭제 범위를 확인해야 한다.</p>
+      <h3 data-i18n="w5h">The risk of prune</h3>
+      <p data-i18n="w5p">Prune, which deletes from the cluster whatever was deleted from Git, is convenient — but a manifest deleted by mistake becomes a real deletion. Check the deletion scope before turning it on.</p>
     </div>
     <div class="caution">
-      <h3>수동 변경은 되돌아온다</h3>
-      <p>장애 중에 급히 클러스터를 직접 고쳐도 self-heal이 Git 상태로 되돌린다. 긴급 조치도 결국 Git에 기록해야 유지된다.</p>
+      <h3 data-i18n="w6h">Manual changes come back</h3>
+      <p data-i18n="w6p">Even if you patch the cluster directly during an incident, self-heal reverts it to the Git state. Emergency fixes only stick once they are recorded in Git.</p>
     </div>
   </div>
 </section>
 
 <section id="links">
-  <div class="sec-head"><span class="sec-num">06</span><h2>지식 계층 연계</h2></div>
-  <p>이 지도는 따로 노는 지식이 아니다. 이미 만든 체계 위에 얹힌다.</p>
+  <div class="sec-head"><span class="sec-num">06</span><h2 data-i18n="s6h">Links to the Knowledge Hierarchy</h2></div>
+  <p data-i18n="s6intro">This map is not floating knowledge. It sits on top of systems already built.</p>
   <div class="links">
     <div class="link-card">
-      <h3><a href="https://jeonck.github.io/anthropic-agent-cornell/">앤트로픽 코넬노트</a></h3>
-      <p><b>9번 장기 작업</b> — 작업 일지와 Git 기록을 읽고 이어서 한다. 상태를 사람 머리가 아니라 기록에 두는 원리가 GitOps와 같다.</p>
-      <p><b>15번 피해 범위</b> — App of Apps와 auto-sync의 blast radius 설계에 닿는다.</p>
-      <p><b>12번 평가</b> — Healthy 표시와 실제 품질의 간격, 측정 신호를 믿는 범위의 문제다.</p>
+      <h3><a href="https://jeonck.github.io/anthropic-agent-cornell/" data-i18n="l1t">Anthropic Cornell Notes</a></h3>
+      <p data-i18n="l1p1"><b>#9 Long-running work</b> — read the work log and Git history, then continue. The principle of keeping state in records, not in someone's head, is the same as GitOps.</p>
+      <p data-i18n="l1p2"><b>#15 Blast radius</b> — connects to designing App of Apps and auto-sync blast radius.</p>
+      <p data-i18n="l1p3"><b>#12 Evaluation</b> — the gap between a Healthy indicator and real quality; how far to trust a measurement signal.</p>
     </div>
     <div class="link-card">
-      <h3><a href="https://jeonck.github.io/k8s-138-upgrade-checklist/">Kubernetes 1.38 체크리스트</a></h3>
-      <p><code>--dry-run=server</code>로 배포 전에 차이를 미리 깨뜨려 보는 것도 같은 계열이다. 조정 루프가 돌기 전에, 루프가 만들 결과를 먼저 검증한다.</p>
+      <h3><a href="https://jeonck.github.io/k8s-138-upgrade-checklist/" data-i18n="l2t">Kubernetes 1.38 Checklist</a></h3>
+      <p data-i18n="l2p">Breaking the diff in advance with <code>--dry-run=server</code> before deploying is the same family of idea. Before the reconciliation loop runs, verify the result the loop will produce.</p>
     </div>
     <div class="link-card">
-      <h3><a href="https://jeonck.github.io/2027-ai-outlook-playbook/">2027 AI 전망 플레이북</a></h3>
-      <p>에이전트 스웜 전망대로 실행은 위임하기 쉬워지지만, 병목은 명세와 검토로 옮겨간다. GitOps에서 리뷰 게이트가 중요해지는 이유와 같은 구조다.</p>
+      <h3><a href="https://jeonck.github.io/2027-ai-outlook-playbook/" data-i18n="l3t">2027 AI Outlook Playbook</a></h3>
+      <p data-i18n="l3p">As the agent-swarm outlook suggests, execution gets easier to delegate, but the bottleneck moves to specification and review. It is the same structure that makes review gates matter in GitOps.</p>
     </div>
   </div>
 </section>
 
 <section id="quiz">
-  <div class="sec-head"><span class="sec-num">07</span><h2>면접 한 줄과 자가 점검</h2></div>
-  <div class="interview">“GitOps는 배포 도구가 아니라,<br>상태 조정 루프를 Git 기준으로 돌리는 운영 방식입니다.”</div>
+  <div class="sec-head"><span class="sec-num">07</span><h2 data-i18n="s7h">Interview One-Liner and Self-Check</h2></div>
+  <div class="interview" data-i18n="interview">“GitOps is not a deployment tool; it is an operating model that runs the state reconciliation loop anchored on Git.”</div>
   <div id="quizArea"></div>
-  <div class="scorebar" id="scorebar">아직 풀지 않았다<small>선택지를 누르면 정답과 해설이 바로 보인다</small></div>
+  <div class="scorebar" id="scorebar"></div>
 </section>
 
 <footer>
-  <p><b>출처</b> — 원글: <a href="https://lnkd.in/p/gEsGAApM">DevOpsEngine, ArgoCD GitOps Cheatsheet (LinkedIn, 2026-12-29)</a> · 공식 문서: <a href="https://argo-cd.readthedocs.io/">Argo CD Documentation</a></p>
-  <p>원글의 8개 항목을 자기 말로 재서술하고 DevOps MECE 6칸 지도 안에 재배치했다. 도구 예시는 각 칸의 대표 예시이며 특정 제품 추천이 아니다.</p>
+  <p data-i18n="foot1"><b>Sources</b> — Original: <a href="https://lnkd.in/p/gEsGAApM">DevOpsEngine, ArgoCD GitOps Cheatsheet (LinkedIn, 2026-12-29)</a> · Official docs: <a href="https://argo-cd.readthedocs.io/">Argo CD Documentation</a></p>
+  <p data-i18n="foot2">The original's eight items were restated in my own words and rearranged inside a six-cell DevOps MECE map. Tool examples are representative examples for each cell, not product recommendations.</p>
 </footer>
 
 </div>
 <script>
 (function(){
   "use strict";
-  /* 조정 루프 */
-  var steps = [
-    {t:"1. Git — 원하는 상태", d:"배포할 모습이 매니페스트로 Git에 적혀 있다. 누가, 언제, 무엇을 바꿨는지 커밋 기록으로 남는다. 정답지는 여기 하나뿐이다."},
-    {t:"2. 비교 — 원하는 상태 vs 실제 상태", d:"ArgoCD가 클러스터의 실제 상태를 읽어 Git의 원하는 상태와 견준다. 이 비교는 한 번이 아니라 계속 반복된다."},
-    {t:"3. 차이 판단 — 같으면 대기, 다르면 조치", d:"같으면 Synced로 표시하고 기다린다. 다르면 OutOfSync다. 차이가 새 커밋 때문인지, 누군가의 수동 변경(drift) 때문인지가 여기서 갈린다."},
-    {t:"4. Sync — 차이를 적용", d:"Git 내용을 클러스터에 적용해 차이를 없앤다. auto-sync면 자동으로, 수동 모드면 사람이 승인한 뒤에 적용된다. sync waves로 적용 순서를 정할 수 있다."},
-    {t:"5. 클러스터 — 실제 상태", d:"적용 결과가 실제 상태가 된다. Healthy인지 Degraded인지 건강 신호가 여기서 나온다. 그리고 감시가 다시 시작되어 2번 비교로 돌아간다."}
-  ];
+
+  /* Korean strings for static content. English is the markup itself (default),
+     captured on load and restored when switching back to EN. */
+  var KO = {
+    kicker:"지식 채널 · DEVOPS MAP",
+    h1:"DevOps MECE 지도<br>ArgoCD는 어디에 있는가",
+    subtitle:"ArgoCD GitOps 치트시트 8개 항목을 외우기 전에, DevOps 전체 지도에서 그 자리가 어디인지부터 잡는 페이지.",
+    oneline:"“Git에 적힌 게 클러스터에서 돌아야 한다.”<small>GitOps의 핵심 한 줄. 정답지는 Git, 클러스터는 그 답을 따라가는 쪽이다.</small>",
+    toc1:"1. MECE 기준", toc2:"2. 6칸 지도", toc3:"3. ArgoCD 4기능", toc4:"4. 조정 루프",
+    toc5:"5. 주의점", toc6:"6. 지식 연계", toc7:"7. 자가 점검",
+    s1h:"한눈에 — MECE로 나누는 법",
+    s1p1:"<b>MECE</b>는 “겹치지 않고(Mutually Exclusive), 빠짐없이(Collectively Exhaustive)” 나눈다는 뜻이다. 분류가 MECE하려면 먼저 <b>기준 하나</b>를 정해야 한다. 기준이 두 개 섞이면 칸이 겹치고, 기준이 흐리면 빠지는 게 생긴다.",
+    s1p2:"DevOps의 기준은 <b>“코드가 사용자에게 닿기까지의 단계”</b>로 잡는다. 코드가 태어나서, 검증받고, 올라갈 땅이 준비되고, 배포되고, 운영되고, 관찰되는 흐름이다. 이 기준이면 모든 DevOps 도구와 일이 여섯 칸 중 정확히 하나에 들어간다.",
+    s1bh:"그래서 ArgoCD의 자리는?",
+    s1bp:"ArgoCD는 <b>④ 어떻게 배포할까</b> 칸의 도구다. 빌드도, 테스트도, 모니터링도 하지 않는다. “Git에 적힌 원하는 상태”와 “클러스터의 실제 상태”의 차이를 줄이는 일, 그것 하나만 한다. 도구의 자리가 보이면 그 도구가 <b>하지 않는 일</b>도 같이 보인다.",
+    s2h:"DevOps MECE 6칸 지도",
+    s2intro:"왼쪽 위에서 오른쪽 아래로, 코드가 사용자에게 닿는 순서다. 각 칸마다 핵심 질문 하나와, 그 칸이 실패하면 생기는 일을 붙였다.",
+    c1no:"칸 1", c1t:"무엇을 만들까", c1q:"핵심 질문: 무엇을, 왜 만드는가?",
+    c1p:"요구사항을 정하고 코드를 쓴다. 모든 변경의 출발점이라, 여기서의 결정이 뒤 칸 전체의 비용을 정한다.",
+    c1tool:"코드 리뷰", c1f:"안 쓸 기능을 만들거나, 리뷰 없이 나쁜 코드가 뒤로 흘러간다.",
+    c2no:"칸 2", c2t:"어떻게 검증할까", c2q:"핵심 질문: 이 코드, 내보내도 되는가?",
+    c2p:"빌드하고, 테스트하고, 보안 스캔을 돌린다. 사람이 눈으로 보는 대신 기계가 매번 같은 기준으로 검사한다.",
+    c2f:"깨진 코드가 배포 칸까지 통과해 사용자에게 닿는다.",
+    c3no:"칸 3", c3t:"어디에 올릴까", c3q:"핵심 질문: 코드가 살 땅은 준비됐는가?",
+    c3p:"클러스터, 네트워크, 데이터베이스 같은 땅을 코드로 선언해 만든다. 손으로 클릭해 만든 인프라는 재현이 안 된다.",
+    c3f:"환경마다 설정이 달라 “내 컴퓨터에선 됐는데”가 된다.",
+    c4badge:"ArgoCD는 여기", c4no:"칸 4", c4t:"어떻게 배포할까",
+    c4q:"핵심 질문: 검증된 코드를 어떻게 안전하게 내보내는가?",
+    c4p:"새 버전을 클러스터에 반영하고, 문제가 생기면 되돌린다. GitOps에서는 Git이 정답지이고 ArgoCD가 그 답대로 맞춘다.",
+    c4tool:"카나리 배포", c4f:"배포가 수작업이 되어 느리고, 누가 뭘 바꿨는지 기록이 없다.",
+    c5no:"칸 5", c5t:"어떻게 운영할까", c5q:"핵심 질문: 돌아가는 서비스를 어떻게 지키는가?",
+    c5p:"장애에 대응하고, 용량을 계획하고, 비용을 관리한다. 배포 이후의 긴 시간을 책임지는 칸이다.",
+    c5tool1:"온콜", c5tool2:"오토스케일링", c5tool3:"비용 관리",
+    c5f:"장애가 나도 대응이 늦고, 같은 사고가 반복된다.",
+    c6no:"칸 6", c6t:"어떻게 볼까", c6q:"핵심 질문: 지금 무슨 일이 일어나는지 아는가?",
+    c6p:"메트릭, 로그, 트레이스로 시스템의 상태를 본다. 보이지 않으면 운영도, 개선도 감으로 하게 된다.",
+    c6tool:"알람", c6f:"장애를 사용자가 먼저 알려준다. 원인을 찾을 단서가 없다.",
+    flowline:"<b>① 만들까 → ② 검증할까 → ③ 올릴까 → ④ 배포할까 → ⑤ 운영할까 → ⑥ 볼까</b> &nbsp;그리고 ⑥에서 본 것이 다시 ①의 입력이 된다.",
+    secbh:"보안은 일곱 번째 칸이 아니다",
+    secbp:"보안을 별도 칸으로 빼면 MECE가 깨진다. 보안은 칸이 아니라 <b>모든 칸에 내장</b>되는 성질이다. ① 코드 리뷰와 시크릿 관리, ② 보안 스캔, ③ 최소 권한 네트워크, ④ 승인 게이트와 서명된 이미지, ⑤ 접근 통제, ⑥ 감사 로그. “보안 담당이 따로 본다”가 아니라 각 단계가 자기 몫의 보안을 품는 구조다.",
+    s3h:"ArgoCD 8항목의 재배치 — 4기능 MECE",
+    s3intro:"치트시트의 8개 항목은 나열이라 외우기 어렵다. 배포 칸 안에서 <b>기능</b> 기준으로 다시 나누면 네 칸이 된다. 정답을 정하고, 차이를 찾고, 차이를 없애고, 순서와 구조를 잡는 일이다.",
+    a1t:"설계도", a1s:"Git 저장소<br>원하는 상태가 적힌 곳",
+    a2t:"현장 감독", a2s:"ArgoCD<br>설계도와 건물을 대조",
+    a3t:"건물", a3s:"Kubernetes 클러스터<br>실제로 돌아가는 것",
+    a4t:"무단 변경", a4s:"Drift<br>설계도와 달라진 부분",
+    faTag:"기능 A · DEFINE", faH:"상태 정의 — 무엇이 정답인가",
+    faLi1:"<b>Git이 정답지</b> — 배포할 매니페스트는 Git에 적힌 내용이 기준이다. 클러스터에 직접 손대지 않고, 바꾸려면 Git을 바꾼다. 그래서 모든 변경에 커밋 기록이 남는다.",
+    faNote:"비유: 설계도를 고치지 않고 건물만 고치면, 다음 대조에서 감독이 되돌려 놓는다.",
+    fbTag:"기능 B · DETECT", fbH:"차이 감지 — 정답과 현실이 다른가",
+    fbLi1:"<b>클러스터 감시·비교</b> — ArgoCD가 실제 상태를 계속 지켜보며 Git의 원하는 상태와 견준다. 다르면 OutOfSync로 표시된다.",
+    fbLi2:"<b>건강 상태</b> — Healthy(정상), Progressing(진행 중), Degraded(나쁨)로 한눈에 보여준다. Pod가 떴는지 수준의 신호다.",
+    fbNote:"비유: 감독이 설계도를 들고 건물을 돌며 다른 곳에 표시를 한다.",
+    fcTag:"기능 C · RECONCILE", fcH:"차이 해소 — 다르면 맞춘다",
+    fcLi1:"<b>Sync</b> — Git 내용을 클러스터에 적용한다. 자동 동기화를 켜면 커밋이 곧 배포가 된다.",
+    fcLi2:"<b>Self-heal</b> — 누군가 수동으로 바꾼 drift를 Git 상태로 되돌린다.",
+    fcLi3:"<b>Rollback</b> — <code>git revert</code>로 커밋을 되돌리면 옛 버전이 다시 동기화된다. 롤백도 Git 기록으로 남는다.",
+    fcNote:"비유: 무단 변경을 발견하면 설계도대로 원상복구한다.",
+    fdTag:"기능 D · ORDER", fdH:"순서와 구조 — 어떤 순서로, 어떻게 묶어서",
+    fdLi1:"<b>App of Apps</b> — 부모 앱 하나가 자식 앱 전체를 관리한다. 앱이 수십 개로 늘어도 진입점은 하나다.",
+    fdLi2:"<b>Sync waves · hooks</b> — DB 먼저, 앱 나중처럼 적용 순서를 제어한다. 마이그레이션 같은 사전·사후 작업도 건다.",
+    fdNote:"비유: 기초 공사, 골조, 마감 순서를 정하고 동 전체를 한 도면으로 묶는다.",
+    s4h:"조정 루프 — 한 번이 아니라 계속",
+    s4intro:"GitOps의 본질은 “배포 버튼”이 아니라 <b>조정(reconciliation) 루프</b>다. 원하는 상태와 실제 상태를 계속 견주고, 차이가 나면 줄이는 일을 멈추지 않는다. 단계를 눌러보면 각 자리에서 무슨 일이 일어나는지 볼 수 있다.",
+    n0s:"원하는 상태<br>desired state",
+    n1t:"비교", n1s:"원하는 vs 실제<br>diff",
+    n2t:"차이 판단", n2s:"같으면 대기<br>다르면 조치",
+    n3s:"차이를 적용<br>apply",
+    n4t:"클러스터", n4s:"실제 상태<br>live state",
+    loopBack:"↩ &nbsp;감시는 멈추지 않는다 — 클러스터를 다시 읽어 비교로 돌아간다",
+    s4note:"이 루프는 Kubernetes 자체의 동작 방식과 같다. 컨트롤러가 원하는 상태와 실제 상태를 견주며 맞추는 구조를, ArgoCD는 Git을 기준으로 한 단계 위에서 반복한다.",
+    s5h:"주의점 — 자동화는 실수도 자동화한다",
+    w1h:"잘못된 커밋도 빠르게 전파된다",
+    w1p:"auto-sync와 self-heal을 켜면 배포 속도가 빨라지는 만큼, 잘못된 변경도 같은 속도로 퍼진다. Git 쪽 리뷰와 승인 게이트가 배포 속도를 따라가야 한다.",
+    w2h:"App of Apps의 blast radius",
+    w2p:"부모 앱 하나가 전체를 관리하면 편하지만, 부모 설정이 잘못되면 자식 전체가 흔들린다. 편한 구조일수록 변경 범위를 나눠 적용해야 한다.",
+    w3h:"Healthy ≠ SLO",
+    w3p:"Healthy는 “Pod가 떴다”는 신호일 뿐, “사용자가 잘 쓴다”는 뜻이 아니다. 서비스 품질은 ⑥ 관측 칸의 SLO와 알람으로 따로 봐야 한다.",
+    w4h:"시크릿을 Git에 넣지 않기",
+    w4p:"Git이 정답지라고 비밀번호까지 Git에 적으면 안 된다. 시크릿은 별도 저장소에서 주입하고, Git에는 참조만 남긴다.",
+    w5h:"Prune의 위험",
+    w5p:"Git에서 지운 리소스를 클러스터에서도 지우는 prune은 편리하지만, 실수로 지운 매니페스트가 실제 삭제로 이어진다. 켜기 전에 삭제 범위를 확인해야 한다.",
+    w6h:"수동 변경은 되돌아온다",
+    w6p:"장애 중에 급히 클러스터를 직접 고쳐도 self-heal이 Git 상태로 되돌린다. 긴급 조치도 결국 Git에 기록해야 유지된다.",
+    s6h:"지식 계층 연계",
+    s6intro:"이 지도는 따로 노는 지식이 아니다. 이미 만든 체계 위에 얹힌다.",
+    l1t:"앤트로픽 코넬노트",
+    l1p1:"<b>9번 장기 작업</b> — 작업 일지와 Git 기록을 읽고 이어서 한다. 상태를 사람 머리가 아니라 기록에 두는 원리가 GitOps와 같다.",
+    l1p2:"<b>15번 피해 범위</b> — App of Apps와 auto-sync의 blast radius 설계에 닿는다.",
+    l1p3:"<b>12번 평가</b> — Healthy 표시와 실제 품질의 간격, 측정 신호를 믿는 범위의 문제다.",
+    l2t:"Kubernetes 1.38 체크리스트",
+    l2p:"<code>--dry-run=server</code>로 배포 전에 차이를 미리 깨뜨려 보는 것도 같은 계열이다. 조정 루프가 돌기 전에, 루프가 만들 결과를 먼저 검증한다.",
+    l3t:"2027 AI 전망 플레이북",
+    l3p:"에이전트 스웜 전망대로 실행은 위임하기 쉬워지지만, 병목은 명세와 검토로 옮겨간다. GitOps에서 리뷰 게이트가 중요해지는 이유와 같은 구조다.",
+    s7h:"면접 한 줄과 자가 점검",
+    interview:"“GitOps는 배포 도구가 아니라,<br>상태 조정 루프를 Git 기준으로 돌리는 운영 방식입니다.”",
+    foot1:"<b>출처</b> — 원글: <a href=\"https://lnkd.in/p/gEsGAApM\">DevOpsEngine, ArgoCD GitOps Cheatsheet (LinkedIn, 2026-12-29)</a> · 공식 문서: <a href=\"https://argo-cd.readthedocs.io/\">Argo CD Documentation</a>",
+    foot2:"원글의 8개 항목을 자기 말로 재서술하고 DevOps MECE 6칸 지도 안에 재배치했다. 도구 예시는 각 칸의 대표 예시이며 특정 제품 추천이 아니다."
+  };
+
+  var META = {
+    en:{title:"The DevOps MECE Map — Where Does ArgoCD Fit?",
+        desc:"A map that places an ArgoCD GitOps cheat sheet inside a six-cell MECE breakdown of all of DevOps, explained in plain terms."},
+    ko:{title:"DevOps MECE 지도 — ArgoCD는 어디에 있는가",
+        desc:"ArgoCD GitOps 치트시트를 DevOps 전체 6칸 MECE 분류 안에 배치해 쉽게 설명하는 지도."}
+  };
+
+  var DATA = {
+    en:{
+      steps:[
+        {t:"1. Git — Desired State", d:"What should be deployed is written in Git as manifests. Who changed what, and when, stays in the commit history. There is exactly one answer key, and it is here."},
+        {t:"2. Compare — Desired vs Actual State", d:"ArgoCD reads the cluster's actual state and compares it with the desired state in Git. This comparison is not one-off; it repeats continuously."},
+        {t:"3. Judge the Gap — Same: Wait, Different: Act", d:"If they match, it shows Synced and waits. If they differ, it is OutOfSync. This is where a new commit is told apart from someone's manual change (drift)."},
+        {t:"4. Sync — Apply the Gap", d:"What is in Git is applied to the cluster to close the gap. With auto-sync this is automatic; in manual mode it waits for a person to approve. Sync waves can set the apply order."},
+        {t:"5. Cluster — Actual State", d:"The applied result becomes the actual state, and the health signal — Healthy or Degraded — comes from here. Then watching restarts and returns to step 2, Compare."}
+      ],
+      quiz:[
+        {q:"Someone manually changes a setting in the cluster, creating drift. With self-heal on, what happens?",
+         opts:["It stays as changed","It reverts to the Git state","ArgoCD stops"], ans:1,
+         ex:"Self-heal reverts drift to the desired state in Git. To keep an emergency fix, you must also record it in Git."},
+        {q:"How do you roll back in GitOps?",
+         opts:["Apply the old YAML directly to the cluster","Revert the commit with git revert","Restart the Pods"], ans:1,
+         ex:"Reverting the commit makes the old version the desired state, and the reconciliation loop brings the cluster to that state. The rollback stays in the record too."},
+        {q:"What does ArgoCD's Healthy indicator guarantee?",
+         opts:["User SLOs are met","Resources are up and running normally","Costs are optimal"], ans:1,
+         ex:"Healthy is a signal at the level of “the Pods are up.” Service quality must be checked separately with SLOs and alerts in the Observe cell."},
+        {q:"Where does security sit on the DevOps MECE map?",
+         opts:["A seventh cell","Only in the deploy cell","Built into every cell"], ans:2,
+         ex:"Security is not a cell but a property. Each stage carries its share: review, scanning, least privilege, approval gates, audit logs."},
+        {q:"Which of the six cells does ArgoCD belong to?",
+         opts:["② How to Verify","④ How to Deploy","⑥ How to Observe"], ans:1,
+         ex:"ArgoCD only shrinks the gap between desired and actual state in the deploy cell. Building, testing, and observing are other cells' jobs."}
+      ],
+      ui:{
+        question:function(i,n){ return "Question " + i + " / " + n; },
+        correct:"Correct. ", wrong:"Not quite. ",
+        notStarted:"Not started yet", notStartedSub:"Click an option and the answer and explanation appear right away",
+        progress:function(done,score){ return done + " answered · current score " + score; },
+        progressSub:"Finish the remaining questions",
+        finalScore:function(score,n){ return score + " / " + n; },
+        perfect:"All correct. The map is in your head.",
+        good:"You have the core. Just re-read the explanations for the ones you missed.",
+        retry:"Skim the six cells and four functions once more, then try again."
+      }
+    },
+    ko:{
+      steps:[
+        {t:"1. Git — 원하는 상태", d:"배포할 모습이 매니페스트로 Git에 적혀 있다. 누가, 언제, 무엇을 바꿨는지 커밋 기록으로 남는다. 정답지는 여기 하나뿐이다."},
+        {t:"2. 비교 — 원하는 상태 vs 실제 상태", d:"ArgoCD가 클러스터의 실제 상태를 읽어 Git의 원하는 상태와 견준다. 이 비교는 한 번이 아니라 계속 반복된다."},
+        {t:"3. 차이 판단 — 같으면 대기, 다르면 조치", d:"같으면 Synced로 표시하고 기다린다. 다르면 OutOfSync다. 차이가 새 커밋 때문인지, 누군가의 수동 변경(drift) 때문인지가 여기서 갈린다."},
+        {t:"4. Sync — 차이를 적용", d:"Git 내용을 클러스터에 적용해 차이를 없앤다. auto-sync면 자동으로, 수동 모드면 사람이 승인한 뒤에 적용된다. sync waves로 적용 순서를 정할 수 있다."},
+        {t:"5. 클러스터 — 실제 상태", d:"적용 결과가 실제 상태가 된다. Healthy인지 Degraded인지 건강 신호가 여기서 나온다. 그리고 감시가 다시 시작되어 2번 비교로 돌아간다."}
+      ],
+      quiz:[
+        {q:"클러스터에서 누군가 설정을 수동으로 바꿔 drift가 생겼다. self-heal이 켜져 있으면?",
+         opts:["그대로 유지된다","Git 상태로 되돌아간다","ArgoCD가 멈춘다"], ans:1,
+         ex:"self-heal은 drift를 Git의 원하는 상태로 되돌린다. 긴급 조치를 유지하려면 Git에도 기록해야 한다."},
+        {q:"GitOps에서 롤백하는 방법은?",
+         opts:["클러스터에 옛 YAML을 직접 apply한다","git revert로 커밋을 되돌린다","Pod를 재시작한다"], ans:1,
+         ex:"커밋을 되돌리면 원하는 상태가 옛 버전이 되고, 조정 루프가 클러스터를 그 상태로 맞춘다. 롤백도 기록으로 남는다."},
+        {q:"ArgoCD의 Healthy 표시가 보장하는 것은?",
+         opts:["사용자 SLO를 만족한다","리소스가 정상적으로 떠 있다","비용이 최적이다"], ans:1,
+         ex:"Healthy는 Pod가 떴다는 수준의 신호다. 서비스 품질은 관측 칸의 SLO와 알람으로 따로 확인해야 한다."},
+        {q:"DevOps MECE 지도에서 보안의 위치는?",
+         opts:["일곱 번째 칸","배포 칸에만 있다","모든 칸에 내장된다"], ans:2,
+         ex:"보안은 칸이 아니라 성질이다. 리뷰, 스캔, 최소 권한, 승인 게이트, 감사 로그처럼 각 단계가 자기 몫을 품는다."},
+        {q:"ArgoCD는 6칸 중 어느 칸의 도구인가?",
+         opts:["② 어떻게 검증할까","④ 어떻게 배포할까","⑥ 어떻게 볼까"], ans:1,
+         ex:"ArgoCD는 배포 칸에서 원하는 상태와 실제 상태의 차이를 줄이는 일만 한다. 빌드·테스트·관측은 다른 칸의 일이다."}
+      ],
+      ui:{
+        question:function(i,n){ return "문항 " + i + " / " + n; },
+        correct:"정답. ", wrong:"오답. ",
+        notStarted:"아직 풀지 않았다", notStartedSub:"선택지를 누르면 정답과 해설이 바로 보인다",
+        progress:function(done,score){ return done + "문항 완료 · 현재 " + score + "점"; },
+        progressSub:"남은 문항을 마저 풀어보자",
+        finalScore:function(score,n){ return score + " / " + n + "점"; },
+        perfect:"전부 맞혔다. 지도가 머리에 들어간 상태다.",
+        good:"핵심은 잡았다. 틀린 문항의 해설만 다시 보면 된다.",
+        retry:"지도 6칸과 4기능을 한 번 더 훑고 다시 풀어보자."
+      }
+    }
+  };
+
+  var STORAGE_KEY = "devops-mece-map-lang";
+  var lang = "en";
+  try {
+    var saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "ko" || saved === "en") lang = saved;
+  } catch (e) { /* storage unavailable: keep English default */ }
+
+  /* Capture English markup before any swap */
+  var i18nEls = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  i18nEls.forEach(function(el){ EN[el.getAttribute("data-i18n")] = el.innerHTML; });
+
+  /* Reconciliation loop (selected step survives language switches) */
   var nodes = document.querySelectorAll("#loopNodes .node");
   var desc = document.getElementById("loopDesc");
+  var currentStep = 0;
   function showStep(i){
+    currentStep = i;
     nodes.forEach(function(n){ n.classList.toggle("active", +n.dataset.step === i); });
-    desc.innerHTML = "<h3>" + steps[i].t + "</h3><p>" + steps[i].d + "</p>";
+    var s = DATA[lang].steps[i];
+    desc.innerHTML = "<h3>" + s.t + "</h3><p>" + s.d + "</p>";
   }
   nodes.forEach(function(n){
     n.addEventListener("click", function(){ showStep(+n.dataset.step); });
   });
-  showStep(0);
 
-  /* 퀴즈 */
-  var quiz = [
-    {q:"클러스터에서 누군가 설정을 수동으로 바꿔 drift가 생겼다. self-heal이 켜져 있으면?",
-     opts:["그대로 유지된다","Git 상태로 되돌아간다","ArgoCD가 멈춘다"], ans:1,
-     ex:"self-heal은 drift를 Git의 원하는 상태로 되돌린다. 긴급 조치를 유지하려면 Git에도 기록해야 한다."},
-    {q:"GitOps에서 롤백하는 방법은?",
-     opts:["클러스터에 옛 YAML을 직접 apply한다","git revert로 커밋을 되돌린다","Pod를 재시작한다"], ans:1,
-     ex:"커밋을 되돌리면 원하는 상태가 옛 버전이 되고, 조정 루프가 클러스터를 그 상태로 맞춘다. 롤백도 기록으로 남는다."},
-    {q:"ArgoCD의 Healthy 표시가 보장하는 것은?",
-     opts:["사용자 SLO를 만족한다","리소스가 정상적으로 떠 있다","비용이 최적이다"], ans:1,
-     ex:"Healthy는 Pod가 떴다는 수준의 신호다. 서비스 품질은 관측 칸의 SLO와 알람으로 따로 확인해야 한다."},
-    {q:"DevOps MECE 지도에서 보안의 위치는?",
-     opts:["일곱 번째 칸","배포 칸에만 있다","모든 칸에 내장된다"], ans:2,
-     ex:"보안은 칸이 아니라 성질이다. 리뷰, 스캔, 최소 권한, 승인 게이트, 감사 로그처럼 각 단계가 자기 몫을 품는다."},
-    {q:"ArgoCD는 6칸 중 어느 칸의 도구인가?",
-     opts:["② 어떻게 검증할까","④ 어떻게 배포할까","⑥ 어떻게 볼까"], ans:1,
-     ex:"ArgoCD는 배포 칸에서 원하는 상태와 실제 상태의 차이를 줄이는 일만 한다. 빌드·테스트·관측은 다른 칸의 일이다."}
-  ];
+  /* Quiz (answers and score survive language switches) */
   var area = document.getElementById("quizArea");
   var scorebar = document.getElementById("scorebar");
-  var answered = 0, score = 0;
-  quiz.forEach(function(item, qi){
-    var box = document.createElement("div");
-    box.className = "quiz";
-    var html = '<div class="qn">문항 ' + (qi+1) + " / " + quiz.length + '</div>' +
-               '<div class="qt">' + item.q + '</div><div class="opts">';
-    item.opts.forEach(function(o, oi){
-      html += '<button class="opt" data-q="' + qi + '" data-o="' + oi + '">' + o + "</button>";
+  var chosen = DATA.en.quiz.map(function(){ return null; });
+
+  function renderScore(){
+    var ui = DATA[lang].ui;
+    var quiz = DATA[lang].quiz;
+    var answered = 0, score = 0;
+    chosen.forEach(function(c, qi){
+      if (c !== null){ answered++; if (c === quiz[qi].ans) score++; }
     });
-    html += '</div><div class="explain" id="ex-' + qi + '"></div>';
-    box.innerHTML = html;
-    area.appendChild(box);
-  });
+    if (answered === 0){
+      scorebar.innerHTML = ui.notStarted + "<small>" + ui.notStartedSub + "</small>";
+    } else if (answered === quiz.length){
+      var msg = score === quiz.length ? ui.perfect : (score >= 3 ? ui.good : ui.retry);
+      scorebar.innerHTML = ui.finalScore(score, quiz.length) + "<small>" + msg + "</small>";
+    } else {
+      scorebar.innerHTML = ui.progress(answered, score) + "<small>" + ui.progressSub + "</small>";
+    }
+  }
+
+  function renderQuiz(){
+    var ui = DATA[lang].ui;
+    var quiz = DATA[lang].quiz;
+    area.innerHTML = "";
+    quiz.forEach(function(item, qi){
+      var box = document.createElement("div");
+      box.className = "quiz";
+      var html = '<div class="qn">' + ui.question(qi + 1, quiz.length) + "</div>" +
+                 '<div class="qt">' + item.q + '</div><div class="opts">';
+      item.opts.forEach(function(o, oi){
+        var cls = "opt", dis = "";
+        if (chosen[qi] !== null){
+          dis = " disabled";
+          if (oi === item.ans) cls += " correct";
+          else if (oi === chosen[qi]) cls += " wrong";
+        }
+        html += '<button class="' + cls + '" data-q="' + qi + '" data-o="' + oi + '"' + dis + ">" + o + "</button>";
+      });
+      html += "</div>";
+      if (chosen[qi] !== null){
+        html += '<div class="explain show"><b>' +
+                (chosen[qi] === item.ans ? ui.correct : ui.wrong) + "</b>" + item.ex + "</div>";
+      } else {
+        html += '<div class="explain"></div>';
+      }
+      box.innerHTML = html;
+      area.appendChild(box);
+    });
+    renderScore();
+  }
+
   area.addEventListener("click", function(e){
     var btn = e.target.closest(".opt");
-    if(!btn || btn.disabled) return;
-    var qi = +btn.dataset.q, oi = +btn.dataset.o;
-    var item = quiz[qi];
-    var siblings = area.querySelectorAll('.opt[data-q="' + qi + '"]');
-    siblings.forEach(function(b){
-      b.disabled = true;
-      if(+b.dataset.o === item.ans) b.classList.add("correct");
-    });
-    if(oi === item.ans){ score++; }
-    else { btn.classList.add("wrong"); }
-    var ex = document.getElementById("ex-" + qi);
-    ex.innerHTML = "<b>" + (oi === item.ans ? "정답. " : "오답. ") + "</b>" + item.ex;
-    ex.classList.add("show");
-    answered++;
-    if(answered === quiz.length){
-      var msg = score === quiz.length ? "전부 맞혔다. 지도가 머리에 들어간 상태다."
-        : score >= 3 ? "핵심은 잡았다. 틀린 문항의 해설만 다시 보면 된다."
-        : "지도 6칸과 4기능을 한 번 더 훑고 다시 풀어보자.";
-      scorebar.innerHTML = score + " / " + quiz.length + "점<small>" + msg + "</small>";
-    } else {
-      scorebar.innerHTML = answered + "문항 완료 · 현재 " + score + "점<small>남은 문항을 마저 풀어보자</small>";
-    }
+    if (!btn || btn.disabled) return;
+    var qi = +btn.dataset.q;
+    if (chosen[qi] !== null) return;
+    chosen[qi] = +btn.dataset.o;
+    renderQuiz();
   });
+
+  /* Language switching */
+  var btnEn = document.getElementById("langEn");
+  var btnKo = document.getElementById("langKo");
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function applyLang(next){
+    lang = (next === "ko") ? "ko" : "en";
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    if (metaDesc) metaDesc.setAttribute("content", META[lang].desc);
+    i18nEls.forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      el.innerHTML = (lang === "ko" && KO[key] !== undefined) ? KO[key] : EN[key];
+    });
+    btnEn.classList.toggle("active", lang === "en");
+    btnKo.classList.toggle("active", lang === "ko");
+    btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    btnKo.setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
+    showStep(currentStep);
+    renderQuiz();
+    try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
+  btnEn.addEventListener("click", function(){ applyLang("en"); });
+  btnKo.addEventListener("click", function(){ applyLang("ko"); });
+
+  applyLang(lang);
 })();
 </script>
 </body>

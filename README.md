@@ -1,7 +1,40 @@
+# The DevOps MECE Map — Where Does ArgoCD Fit?
+
+A single page that places the eight items of an ArgoCD GitOps cheat sheet
+(DevOpsEngine on LinkedIn, 2026-12-29) inside a six-cell MECE breakdown of
+all of DevOps, explained in plain terms. English by default, with a
+한국어 toggle (top-right EN / 한국어 button; the choice is saved in
+`localStorage`).
+
+- One-liner: "What is written in Git should be running in the cluster"
+- DevOps MECE six-cell map (What to Build → How to Observe), with cell ④
+  How to Deploy — where ArgoCD sits — highlighted
+- Why security is not a seventh cell but built into every stage
+- ArgoCD's eight items rearranged into four MECE functions
+  (Define / Detect / Reconcile / Order)
+- Reconciliation loop diagram — click a step for its explanation
+- Cautions: bad-commit propagation, App of Apps blast radius,
+  Healthy ≠ SLO, secrets, prune
+- Knowledge-hierarchy links: Anthropic Cornell Notes, Kubernetes 1.38
+  Checklist, 2027 AI Outlook Playbook
+- Interview one-liner + five-question self-check quiz (instant grading
+  and explanations)
+
+The original's sentences were not copied; everything is restated in my
+own words.
+
+## Sources
+
+- Original: https://lnkd.in/p/gEsGAApM (DevOpsEngine, 2026-12-29)
+- Argo CD official docs: https://argo-cd.readthedocs.io/
+
+---
+
 # DevOps MECE 지도 — ArgoCD는 어디에 있는가
 
 ArgoCD GitOps 치트시트(DevOpsEngine LinkedIn 글, 2026-12-29)의 8개 항목을
-DevOps 전체를 6칸으로 나눈 MECE 분류 안에 배치해 쉽게 설명하는 한국어 단일 페이지.
+DevOps 전체를 6칸으로 나눈 MECE 분류 안에 배치해 쉽게 설명하는 단일 페이지.
+기본은 영문, 우상단 EN / 한국어 토글로 한글 전환 가능(선택은 `localStorage`에 저장).
 
 - 핵심 한 줄: "Git에 적힌 게 클러스터에서 돌아야 한다"
 - DevOps MECE 6칸 지도 (무엇을 만들까 → 어떻게 볼까), ArgoCD가 있는 ④ 배포 칸 강조
